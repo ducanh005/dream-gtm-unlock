@@ -43,7 +43,7 @@
       name: "NEWSTARLAND",
       role: "Đại lý F1 chiến lược",
       accent: "#1e4e92",
-      logoUrl: null,
+      logoUrl: "assets/a6/logo_newstarland.png",
       agent: "Lê Hoàng Nam",
       phone: "0900 556 677",
       unit: "CT-08.22",
@@ -104,6 +104,19 @@
       });
     });
   });
+
+  // ---- A6 Expand / Collapse all 6 FAQ ----
+  const a6QnaBtn = document.getElementById("a6-toggle-qna");
+  if (a6QnaBtn) {
+    let a6Opened = false;
+    a6QnaBtn.addEventListener("click", () => {
+      a6Opened = !a6Opened;
+      document.querySelectorAll("#hop-gtm .faq-list details").forEach((d) => {
+        d.open = a6Opened;
+      });
+      a6QnaBtn.textContent = a6Opened ? "Thu gọn toàn bộ" : "Mở toàn bộ 6 câu";
+    });
+  }
 
   // ---- B8 Expand / Collapse all 10 Q&A ----
   const b8QnaBtn = document.getElementById("b8-toggle-qna");
@@ -581,6 +594,7 @@
   const inBt = document.getElementById("in-batches");
   const inCd = document.getElementById("in-cards");
   const inIn = document.getElementById("in-interior");
+  const inVndRate = document.getElementById("in-vnd-rate");
 
   const PRESETS = {
     pilot: { agencies: 6, batches: 4, cards: 6, interior: 4 },
@@ -611,16 +625,45 @@
     const totalAssets = totalCards + totalInterior;
 
     const hqMonthly = batches * (HQ_MASTER_PLATE + HQ_MASTER_VID + HQ_MASTER_AUDIO);
-    const smartTotal = hqMonthly + totalInterior * INTERIOR_COST;
-    const naiveTotal = totalCards * NAIVE_CARD_COST + totalInterior * INTERIOR_COST + batches * HQ_MASTER_VID;
+    const f1ExpansionMonthly = totalInterior * INTERIOR_COST;
+    const smartTotal = hqMonthly + f1ExpansionMonthly;
+    const naiveTotal = totalCards * NAIVE_CARD_COST + f1ExpansionMonthly + batches * HQ_MASTER_VID;
+    const savedCredit = naiveTotal - smartTotal;
+    const annualCredit = smartTotal * 12;
     const savingsPct = ((naiveTotal - smartTotal) / naiveTotal) * 100;
+    const vndPer1k = Math.max(0, Number(inVndRate ? inVndRate.value : 0) || 0);
+    const toVndText = (cr) => `${formatVN((cr / 1000) * vndPer1k)} đ`;
 
     document.getElementById("out-assets").textContent = formatVN(totalAssets);
     document.getElementById("out-naive").textContent = `${formatVN(naiveTotal)} cr`;
     document.getElementById("out-smart").textContent = `${formatVN(smartTotal)} cr`;
     document.getElementById("out-save").textContent = `${savingsPct.toFixed(1).replace(".", ",")}%`;
+
+    const dualVh = document.getElementById("dual-vh-summary");
+    const dualDream = document.getElementById("dual-dream-summary");
+    if (dualVh) {
+      const vndSavedLine =
+        vndPer1k > 0
+          ? `<div class="calc-dual-vnd">Tương đương tiết kiệm khoảng <strong>${toVndText(savedCredit)}/tháng</strong> theo đơn giá nhập vào.</div>`
+          : `<div class="calc-dual-vnd">Nhập đơn giá VNĐ/1.000 credit phía trên để quy đổi trực tiếp ra tiền tiết kiệm.</div>`;
+      dualVh.innerHTML =
+        `<div class="calc-dual-metric">Tiết kiệm <strong>${savingsPct.toFixed(1).replace(".", ",")}%</strong> (${formatVN(savedCredit)} cr/tháng)</div>` +
+        `<div class="calc-dual-detail">Phát ra <strong>${formatVN(totalAssets)}</strong> ấn phẩm/tháng (gồm ${formatVN(totalCards)} thẻ căn thay số 0 cr), giữ chuẩn pháp lý và tốc độ dưới 30 phút mỗi đợt đổi chính sách.</div>` +
+        vndSavedLine;
+    }
+    if (dualDream) {
+      const vndDreamLine =
+        vndPer1k > 0
+          ? `<div class="calc-dual-vnd">Quy đổi: <strong>${toVndText(smartTotal)}/tháng</strong> · <strong>${toVndText(annualCredit)}/năm</strong>.</div>`
+          : `<div class="calc-dual-vnd">Nhập đơn giá VNĐ/1.000 credit phía trên để quy đổi doanh thu dự kiến/tháng và năm.</div>`;
+      dualDream.innerHTML =
+        `<div class="calc-dual-metric"><strong>${formatVN(smartTotal)} cr/tháng</strong> · ${formatVN(annualCredit)} cr/năm</div>` +
+        `<div class="calc-dual-detail">Trụ sở trả bộ gốc 35mm: <strong>${formatVN(hqMonthly)} cr</strong> · Đại lý F1 mở rộng nội thất 1-1: <strong>${formatVN(f1ExpansionMonthly)} cr</strong> (nguồn lặp lại ổn định).</div>` +
+        vndDreamLine;
+    }
+
     document.getElementById("calc-breakdown").textContent =
-      `Gồm ${formatVN(totalCards)} thẻ căn thay số (0 cr) + ${formatVN(totalInterior)} ảnh gợi ý nội thất 1-1 (${formatVN(totalInterior * INTERIOR_COST)} cr) + ${batches} bộ gốc 35mm của trụ sở (${formatVN(hqMonthly)} cr).`;
+      `Gồm ${formatVN(totalCards)} thẻ căn thay số (0 cr) + ${formatVN(totalInterior)} ảnh gợi ý nội thất 1-1 (${formatVN(f1ExpansionMonthly)} cr) + ${batches} bộ gốc 35mm của trụ sở (${formatVN(hqMonthly)} cr).`;
   }
 
   document.querySelectorAll("#calc-presets .seg-btn").forEach((btn) => {
@@ -637,6 +680,7 @@
   });
 
   [inAg, inBt, inCd, inIn].forEach((el) => el.addEventListener("input", updateCalc));
+  if (inVndRate) inVndRate.addEventListener("input", updateCalc);
 
   // ---- Copyable GTM Outreach Templates ----
   document.querySelectorAll(".btn-copy").forEach((btn) => {

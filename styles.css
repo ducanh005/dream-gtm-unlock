@@ -1469,8 +1469,81 @@ td.num, th.num {
   margin-bottom: 18px;
 }
 
+.faq-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 26px 0 12px;
+}
+
+.studio-ops-box {
+  margin-top: 14px;
+}
+
+.calc-vnd-input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12.8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.calc-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.calc-dual-card {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--ok-ink);
+  border-radius: 8px;
+  background: #f5fbf7;
+  padding: 12px 14px;
+}
+
+.calc-dual-card.dream-side {
+  border-left-color: var(--navy);
+  background: #f2f5f9;
+}
+
+.calc-dual-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+
+.calc-dual-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.6px;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.calc-dual-metric {
+  font-size: 14.5px;
+  color: var(--navy);
+}
+
+.calc-dual-detail {
+  color: var(--muted);
+}
+
+.calc-dual-vnd {
+  color: var(--ink);
+  font-size: 12.2px;
+}
+
 @media (max-width: 860px) {
-  .b8-sb-grid {
+  .b8-sb-grid, .calc-dual-grid {
     grid-template-columns: 1fr;
   }
 }

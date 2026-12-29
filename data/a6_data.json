@@ -91,10 +91,10 @@
   },
   "mandatory_legal_note": "Thông tin và chính sách bán hàng mang tính tham khảo tại thời điểm công bố, áp dụng theo thông báo chính thức của Chủ đầu tư.",
   "credits_summary": {
-    "total_dec_spent": 22923,
-    "batch_1a_spent": 4238,
+    "total_dec_spent": 22924.5,
+    "batch_1a_spent": 4238.5,
     "batch_1b_spent": 8978,
-    "batch_1c_spent": 9707
+    "batch_1c_spent": 9708
   },
   "cloning_metrics": {
     "cards_count": 3,
