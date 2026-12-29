@@ -62,6 +62,12 @@
 
   // ---- Portal Tabs ----
   function switchTab(tab) {
+    // Pause all playing media when switching tabs
+    document.querySelectorAll("video, audio").forEach((el) => {
+      try {
+        el.pause();
+      } catch (_err) {}
+    });
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       const active = btn.dataset.tab === tab;
       btn.classList.toggle("active", active);
@@ -77,6 +83,40 @@
   });
   const backBtn = document.getElementById("btn-back-a6");
   if (backBtn) backBtn.addEventListener("click", () => switchTab("a6"));
+
+  // ---- B8 Media Showcase Sub-Tabs ----
+  const b8SubBtns = document.querySelectorAll(".b8-subtab-btn");
+  const b8SubPanels = document.querySelectorAll(".b8-subpanel");
+  b8SubBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.b8tab;
+      b8SubBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      b8SubPanels.forEach((panel) => {
+        const active = panel.id === target;
+        panel.classList.toggle("active", active);
+        if (!active) {
+          panel.querySelectorAll("video").forEach((v) => v.pause());
+        }
+      });
+    });
+  });
+
+  // ---- B8 Expand / Collapse all 10 Q&A ----
+  const b8QnaBtn = document.getElementById("b8-toggle-qna");
+  if (b8QnaBtn) {
+    let b8Opened = false;
+    b8QnaBtn.addEventListener("click", () => {
+      b8Opened = !b8Opened;
+      document.querySelectorAll(".b8-qna-list details").forEach((d) => {
+        d.open = b8Opened;
+      });
+      b8QnaBtn.textContent = b8Opened ? "Thu gọn toàn bộ" : "Mở toàn bộ 10 câu";
+    });
+  }
 
   // ---- Lightbox ----
   const lb = document.getElementById("lightbox");
@@ -637,4 +677,10 @@
 
   renderStudio();
   updateCalc();
+
+  // Support direct deep link ?tab=b8 or #b8
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("tab") === "b8" || window.location.hash.startsWith("#b8")) {
+    switchTab("b8");
+  }
 })();

@@ -1,0 +1,636 @@
+{
+  "kind": "pam.workflow",
+  "version": 1,
+  "exportedAt": "2026-12-29T06:40:00.000Z",
+  "workflow": {
+    "name": "V-Film Demo · VinFast VF 7 · Khoảng Lặng Trước Khi Bứt Tốc (35mm Commercial)",
+    "description": "Pre-production commercial demo workflow for V-Film using official Zenith Grey VinFast VF 7 4-angle references, Pure T2I character casting, 6 multishot 35mm nodes (vid-01 HappyWan 720p + vid-02..06 Seedance 2.6 Flash 720p, 3 decisive hard-cut shots per node = 18 shots, 1x speed, pure-car exterior run), Eleven v4 (george, vi) VO with [] acting tags, Lyria 4 cue-sheet with door-shut silence drop, and deterministic 3-asset Creative Set finishing with 6.80s night-bridge freeze trim.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "m-01",
+          "type": "media",
+          "label": "Stage 0 · VF 7 Front 3/4 (Zenith Grey)",
+          "position": {
+            "x": 0,
+            "y": 140
+          },
+          "config": {
+            "sources": [
+              "upload:brands/vfilm-commercial-demo/ref_vf7_front_34.jpg"
+            ]
+          }
+        },
+        {
+          "id": "m-02",
+          "type": "media",
+          "label": "Stage 0 · VF 7 Side Profile (Zenith Grey)",
+          "position": {
+            "x": 0,
+            "y": 320
+          },
+          "config": {
+            "sources": [
+              "upload:brands/vfilm-commercial-demo/ref_vf7_side.jpg"
+            ]
+          }
+        },
+        {
+          "id": "m-03",
+          "type": "media",
+          "label": "Stage 0 · VF 7 Rear 3/4 (Zenith Grey)",
+          "position": {
+            "x": 0,
+            "y": 500
+          },
+          "config": {
+            "sources": [
+              "upload:brands/vfilm-commercial-demo/ref_vf7_rear_34.jpg"
+            ]
+          }
+        },
+        {
+          "id": "m-04",
+          "type": "media",
+          "label": "Stage 0 · VF 7 Cockpit Interior",
+          "position": {
+            "x": 0,
+            "y": 680
+          },
+          "config": {
+            "sources": [
+              "upload:brands/vfilm-commercial-demo/ref_vf7_interior.jpg"
+            ]
+          }
+        },
+        {
+          "id": "m-05",
+          "type": "media",
+          "label": "Stage 0 · VinFast Logo White PNG",
+          "position": {
+            "x": 0,
+            "y": 900
+          },
+          "config": {
+            "sources": [
+              "upload:brands/vfilm-commercial-demo/logo_vinfast_wordmark_white.png"
+            ]
+          }
+        },
+        {
+          "id": "img-01",
+          "type": "image",
+          "label": "Stage 1 · Minh Casting Sheet (2:1 Pure T2I)",
+          "position": {
+            "x": 380,
+            "y": 0
+          },
+          "config": {
+            "model": "openrouter/bytedance-seed/seedream-5-5",
+            "aspectRatio": "2:1",
+            "resolution": "2K",
+            "count": 1,
+            "refs": [],
+            "prompt": "Three-panel photographic casting turnaround sheet side by side on a seamless flat matte neutral grey studio backdrop (#BFC3C9), evenly diffused soft studio key light, horizontal 2:1 frame. Left panel: full-body front view standing naturally relaxed, arms at sides, five natural fingers visible. Center panel: three-quarter waist-up portrait showing calm focused expression and natural skin texture. Right panel: full-body rear-three-quarter view showing hair cut, jacket drape, trousers, and footwear cleanly. Subject: Minh, 29-year-old Vietnamese male architect, lean athletic build, defined natural jawline, short neat dark hair with subtle side part, calm expressive dark brown eyes, natural skin pores without airbrushing; locked wardrobe: unbuttoned structured charcoal woven overshirt (#2B303A) worn cleanly over a matte off-white crewneck cotton tee (#E8E6E1), tailored dark charcoal trousers (#1E2228), clean matte black leather derby shoes, carrying a slim matte black unbranded hardcover sketchbook. STYLE / OPTICAL LOCK: photorealistic 35mm cinematic live-action film frame — organic 35mm film grain, subtle optical halation around bright highlights, natural skin pores and fine facial micro-textures, authentic woven fabric wrinkles and worn everyday surfaces, physically accurate practical and natural light falloff, restrained theatrical color grading with natural shadow detail, cinematic depth of field (NO cartoon, NO stylized 3D animation, NO 2D ink contours, NO comic halftone screens, NO glossy CGI plastic skin, NO artificial AI HDR sheen, NO synthetic text or numbers). NEGATIVE: NO text labels, NO panel titles, NO measurement ticks, NO split borders, NO watermarks, NO logo graphics, NO airbrushed plastic skin, NO distorted hands or extra fingers."
+          }
+        },
+        {
+          "id": "img-02",
+          "type": "image",
+          "label": "Stage 1 · Plate · Rainy Architecture Office (16:9)",
+          "position": {
+            "x": 380,
+            "y": 190
+          },
+          "config": {
+            "model": "openrouter/bytedance-seed/seedream-5-5",
+            "aspectRatio": "16:9",
+            "resolution": "2K",
+            "count": 1,
+            "refs": [],
+            "prompt": "Wide 16:9 empty cinematic location plate with ZERO people present, locked 35mm lens perspective with straight rectilinear lines and zero fisheye distortion. Setting & Layout: contemporary Hanoi architecture studio at rainy evening; screen-left rain-streaked floor-to-ceiling glass wall overlooking muted blue-grey wet skyline bokeh; center dark walnut drafting table holding unprinted blank architectural rolls and a single matte black blank sketchbook beside an ergonomic dark chair; screen-right recessed cool-lit doorway and smooth minimalist concrete pillar. Lighting & Color Temp: single directional cool 5400K overcast fluorescent panel glow from above-left; NO warm golden sunset glow, NO cozy amber living-room lighting. STYLE / OPTICAL LOCK: photorealistic 35mm cinematic live-action film frame — organic 35mm film grain, subtle optical halation around bright highlights, natural skin pores and fine facial micro-textures, authentic woven fabric wrinkles and worn everyday surfaces, physically accurate practical and natural light falloff, restrained theatrical color grading with natural shadow detail, cinematic depth of field (NO cartoon, NO stylized 3D animation, NO 2D ink contours, NO comic halftone screens, NO glossy CGI plastic skin, NO artificial AI HDR sheen, NO synthetic text or numbers). NEGATIVE: ZERO people, ZERO silhouettes, ZERO text, ZERO numbers, ZERO watermarks, ZERO synthetic UI."
+          }
+        },
+        {
+          "id": "img-03",
+          "type": "image",
+          "label": "Stage 1 · Plate · Rainy Drop-Off & VF 7 Front (16:9)",
+          "position": {
+            "x": 380,
+            "y": 380
+          },
+          "config": {
+            "model": "openrouter/bytedance-seed/seedream-5-5",
+            "aspectRatio": "16:9",
+            "resolution": "2K",
+            "count": 1,
+            "refs": [
+              {
+                "ref": "step:m-01",
+                "caption": "Image 1: Official Zenith Grey VinFast VF 7 front three-quarter exterior photo"
+              }
+            ],
+            "prompt": "Image 1: Official Zenith Grey VinFast VF 7 front three-quarter exterior photo. Wide 16:9 empty cinematic location plate with ZERO people present, locked 35mm lens perspective with straight rectilinear lines and zero wide-angle warp. Setting & Layout: sleek modern office tower drop-off driveway in rainy evening; screen-left dark wet granite canopy entrance steps with cool architectural soffit reflections; center-right exact metallic Zenith Grey VinFast VF 7 from Image 1 parked at front three-quarter angle facing slightly left, crisp white winged V-LED daytime signature glowing sharply across rain-slick dark asphalt; dark sky-reflective tinted windshield concealing interior completely (ZERO faces). Lighting & Color Temp: cool 5200K rainy dusk overhead sky bounce with faint cool city bokeh headlights in background; NO warm golden sunset wash. Real-Asset Rule: preserve exact 1:1 Coupe-SUV silhouette, hood creases, flush handles, 20-inch machined alloy wheels, and metallic Zenith Grey paint of Image 1; license plate blank matte dark rectangle. STYLE / OPTICAL LOCK: photorealistic 35mm cinematic live-action film frame — organic 35mm film grain, subtle optical halation around bright highlights, natural skin pores and fine facial micro-textures, authentic woven fabric wrinkles and worn everyday surfaces, physically accurate practical and natural light falloff, restrained theatrical color grading with natural shadow detail, cinematic depth of field (NO cartoon, NO stylized 3D animation, NO 2D ink contours, NO comic halftone screens, NO glossy CGI plastic skin, NO artificial AI HDR sheen, NO synthetic text or numbers). NEGATIVE: ZERO people, ZERO driver faces, ZERO text, ZERO numbers, ZERO street signs, ZERO watermarks."
+          }
+        },
+        {
+          "id": "img-04",
+          "type": "image",
+          "label": "Stage 1 · Plate · VF 7 Quiet Cabin Rainy Night (16:9)",
+          "position": {
+            "x": 380,
+            "y": 570
+          },
+          "config": {
+            "model": "openrouter/bytedance-seed/seedream-5-5",
+            "aspectRatio": "16:9",
+            "resolution": "2K",
+            "count": 1,
+            "refs": [
+              {
+                "ref": "step:m-04",
+                "caption": "Image 1: Official VinFast VF 7 minimalist cockpit interior and steering wheel photo"
+              }
+            ],
+            "prompt": "Image 1: Official VinFast VF 7 minimalist cockpit interior and steering wheel photo. Wide 16:9 empty interior cinematic plate with ZERO people present, locked 35mm lens framing looking from center-rear slightly left inside the cabin of Image 1. Setting & Layout: preserve exact driver-focused cockpit layout from Image 1 including sculpted steering wheel, thick acoustic driver door panel screen-left, angled central 12.9-inch display kept completely dark matte blank glass (ZERO glowing icons or text), and cognac-tan with charcoal leather bolsters on right; overhead panoramic glass roof beaded with sharp rain droplets catching subtle cool city light bokeh. Lighting & Color Temp: quiet 4800K cool rainy night glow filtering softly through glass; NO bright midday sun, NO harsh neon party wash. STYLE / OPTICAL LOCK: photorealistic 35mm cinematic live-action film frame — organic 35mm film grain, subtle optical halation around bright highlights, natural skin pores and fine facial micro-textures, authentic woven fabric wrinkles and worn everyday surfaces, physically accurate practical and natural light falloff, restrained theatrical color grading with natural shadow detail, cinematic depth of field (NO cartoon, NO stylized 3D animation, NO 2D ink contours, NO comic halftone screens, NO glossy CGI plastic skin, NO artificial AI HDR sheen, NO synthetic text or numbers). NEGATIVE: ZERO people, ZERO faces, ZERO text, ZERO numbers, ZERO dashboard icons, ZERO watermarks."
+          }
+        },
+        {
+          "id": "img-05",
+          "type": "image",
+          "label": "Stage 1 · Plate · Wet Urban Night Bridge (16:9)",
+          "position": {
+            "x": 380,
+            "y": 760
+          },
+          "config": {
+            "model": "openrouter/bytedance-seed/seedream-5-5",
+            "aspectRatio": "16:9",
+            "resolution": "2K",
+            "count": 1,
+            "refs": [],
+            "prompt": "Wide 16:9 empty cinematic location plate with ZERO cars and ZERO people present, locked 35mm lens perspective with straight rectilinear lines and zero fisheye warp. Setting & Layout: sleek elevated urban riverfront bridge roadway sweeping cleanly from screen-left to screen-right after rain; smooth wet dark asphalt with an open fast lane across center foreground; rhythmic rows of minimalist steel streetlamps lining both bridge rails casting sharp vertical warm amber reflections across the wet tarmac; distant dark modern skyline softly out of focus across dark river haze. Lighting & Color Temp: single cohesive 3400K warm amber sodium-tungsten streetlamp lighting reflecting off damp steel and asphalt; NO harsh daylight, NO colorful neon signage. STYLE / OPTICAL LOCK: photorealistic 35mm cinematic live-action film frame — organic 35mm film grain, subtle optical halation around bright highlights, natural skin pores and fine facial micro-textures, authentic woven fabric wrinkles and worn everyday surfaces, physically accurate practical and natural light falloff, restrained theatrical color grading with natural shadow detail, cinematic depth of field (NO cartoon, NO stylized 3D animation, NO 2D ink contours, NO comic halftone screens, NO glossy CGI plastic skin, NO artificial AI HDR sheen, NO synthetic text or numbers). NEGATIVE: ZERO vehicles, ZERO people, ZERO text, ZERO billboards, ZERO numbers, ZERO watermarks."
+          }
+        },
+        {
+          "id": "img-06",
+          "type": "image",
+          "label": "Stage 1 · Plate · Warm Home Courtyard & VF 7 Rear (16:9)",
+          "position": {
+            "x": 380,
+            "y": 950
+          },
+          "config": {
+            "model": "openrouter/bytedance-seed/seedream-5-5",
+            "aspectRatio": "16:9",
+            "resolution": "2K",
+            "count": 1,
+            "refs": [
+              {
+                "ref": "step:m-03",
+                "caption": "Image 1: Official Zenith Grey VinFast VF 7 rear three-quarter exterior photo"
+              }
+            ],
+            "prompt": "Image 1: Official Zenith Grey VinFast VF 7 rear three-quarter exterior photo. Wide 16:9 empty cinematic location plate with ZERO people present, locked 35mm lens perspective with straight rectilinear lines. Setting & Layout: peaceful modern Vietnamese townhouse courtyard entrance at evening after rain; screen-left warm glowing wooden eaves and architectural dark stone gate radiating welcoming tungsten light onto wet basalt paving stones; screen-right exact metallic Zenith Grey VinFast VF 7 from Image 1 parked rear three-quarter angled slightly left toward the gate with crisp red winged V-LED taillight glowing cleanly; dark tinted rear glass with zero visible faces; soft dark garden foliage framing outer edges. Lighting & Color Temp: single warm 2900K amber tungsten architectural glow enveloping the stone entryway; NO harsh cool fluorescent blue overhead, NO daylight sky. Real-Asset Rule: preserve exact 1:1 rear haunches, fastback hatch, winged V-taillight, and Zenith Grey paint from Image 1; blank dark license plate. STYLE / OPTICAL LOCK: photorealistic 35mm cinematic live-action film frame — organic 35mm film grain, subtle optical halation around bright highlights, natural skin pores and fine facial micro-textures, authentic woven fabric wrinkles and worn everyday surfaces, physically accurate practical and natural light falloff, restrained theatrical color grading with natural shadow detail, cinematic depth of field (NO cartoon, NO stylized 3D animation, NO 2D ink contours, NO comic halftone screens, NO glossy CGI plastic skin, NO artificial AI HDR sheen, NO synthetic text or numbers). NEGATIVE: ZERO people, ZERO faces, ZERO text, ZERO house numbers, ZERO logos, ZERO watermarks."
+          }
+        },
+        {
+          "id": "vid-01",
+          "type": "video",
+          "label": "Act 1 · Office Pressure & Departure (7s · 3 shots)",
+          "position": {
+            "x": 820,
+            "y": 40
+          },
+          "config": {
+            "model": "openrouter/alibaba/happywan",
+            "aspectRatio": "16:9",
+            "resolution": "720p",
+            "durationSeconds": 7,
+            "generateAudio": true,
+            "count": 1,
+            "refs": [
+              {
+                "ref": "step:img-01",
+                "caption": "Image 1: Minh casting turnaround sheet in charcoal overshirt over off-white tee"
+              },
+              {
+                "ref": "step:img-02",
+                "caption": "Image 2: Empty cool 5400K rainy evening Hanoi architecture office plate"
+              }
+            ],
+            "prompt": "Image 1: Minh casting turnaround sheet in charcoal overshirt over off-white tee. Image 2: Empty cool 5400K rainy evening Hanoi architecture office plate.\nUse the sheets and plates for identity, real-world geometry and layout only; never copy their panels or grey background.\nEnd-of-day urban fatigue breaks sharply as Minh decides to leave the rainy office immediately.\nFORMAT: photorealistic 35mm live-action cinematic commercial video, 7 seconds, 16:9. Duration: 7s. Pacing: crisp decisive commercial rhythm, tight hard cuts, zero lag. Cinematic level: theatrical. Prompt type: multishot. Exactly 3 shots, hard cut between them, no other cuts.\nTIME OF DAY: Cool rainy evening 5400K overcast fluorescent office light; NO warm golden sunset glow, NO cozy amber living-room lighting, NO festive neon wash.\nOPENING: Wide 35mm establishing frame of Minh seated at the walnut drafting table beside the rain-streaked glass wall, exhaling sharply right from the first 0.3 seconds.\nFINAL HOLD: the stride clears cleanly past frame right about half a second before the end, holding on cool rainy office depth with subtle raindrops streaking down glass.\n\nLOOK (identical in every clip of this film):\n- Aesthetic: photorealistic 35mm cinematic live-action film frame — organic 35mm film grain, subtle optical halation around bright highlights, natural skin pores and fine facial micro-textures, authentic woven fabric wrinkles and worn everyday surfaces, physically accurate practical and natural light falloff, restrained theatrical color grading with natural shadow detail, cinematic depth of field (NO cartoon, NO stylized 3D animation, NO 2D ink contours, NO comic halftone screens, NO glossy CGI plastic skin, NO artificial AI HDR sheen, NO synthetic text or numbers).\n- Palette: cool desaturated slate rain 5400K-5200K in office and lobby drop-off, restrained dark cabin transition 4800K-4200K, warm amber night bridge reflections 3400K, and inviting golden tungsten home courtyard 2900K; metallic Zenith Grey VF 7 paint and charcoal wardrobe colors never drift.\n- Light: strictly one primary directional light source per scene with clean shadow falloff and explicit negative light lock preventing opposite color bleed.\n- Lens and depth: 35mm f/4-f/5.6 for wides and exterior vehicle tracking (straight rectilinear lines, no barrel or fisheye warp), 50mm f/2.0-f/2.8 for over-the-shoulder, cabin motion, and wheel chase shots, 85mm f/1.4 for tight emotional portraits and decisive hand/prop inserts (focus plane locked on eyes or prop, no focus drift or autofocus hunting).\n- Camera: Camera-Emotion Sync applied per shot; one primary physical camera move per shot (One-Move Rule); decisive real-time 1x natural commercial speed; crisp physical movement starts immediately within the first 0.3 seconds; strictly NO slow motion, NO sluggish drift, NO dreamy floating movement, NO speed ramping; never use zoom for a physical dolly move.\n- Fixed layouts: office has rain-streaked glass screen-left, walnut drafting table centered, minimalist concrete pillar screen-right; drop-off has glass canopy steps screen-left and Zenith Grey VF 7 front three-quarter center-right; cabin has thick acoustic driver door screen-left, driver-focused steering wheel and darkened blank angled 12.9-inch display centered, rain-beaded panoramic glass roof overhead, cognac-tan and charcoal leather passenger bolster screen-right; bridge sweeps screen-left to screen-right with wet fast lane foreground and amber streetlamps lining both rails; home courtyard has warm tungsten stone gate screen-left and Zenith Grey VF 7 rear three-quarter screen-right.\n\nCHARACTERS (same words every clip):\n- Minh, 29-year-old Vietnamese male architect, lean athletic build, defined natural jawline, short neat dark hair with subtle side part, calm expressive dark brown eyes, natural skin pores without airbrushing; locked wardrobe: unbuttoned structured charcoal woven overshirt (#2B303A) worn cleanly over a matte off-white crewneck cotton tee (#E8E6E1), tailored dark charcoal trousers (#1E2228), clean matte black leather derby shoes, carrying a slim matte black unbranded hardcover sketchbook.\n\nTIMELINE:\n0.0-2.4s · SHOT 1 · CAMERA: wide front-left establishing framing, slight restless breathing register, 35mm at f/4, locked-off static camera with straight rectilinear lines · ACTION: Minh exhales briskly, turns head decisively toward the wet glass wall, shoulders square up ready to leave · ENDS ON: upright determined posture seated at table.\n2.4-4.6s · SHOT 2 · CAMERA: tight top-down object and hand insert, 85mm at f/1.4, focus plane locked sharply on hands and sketchbook from first frame to last with no focus drift, locked-off static camera · ACTION: Minh's right hand snaps the matte black sketchbook decisively shut and lifts a sleek matte black car key fob cleanly in one firm five-finger grip · ENDS ON: solid confident grip lifting fob clear off wood.\n4.6-7.0s · SHOT 3 · CAMERA: medium side-rear tracking shot, 50mm at f/2.0, brisk smooth lateral dolly right moving 40 cm over 2.4 seconds matching Minh's pace with no zoom · ACTION: Minh pushes chair back cleanly, rises swiftly in real-time 1x speed, tucks sketchbook under left arm and strides decisively toward the recessed doorway · ENDS ON: brisk confident exit silhouette held 0.4s before cut.\n\nSOUND: Steady rain tapping sharply against tall window glass, faint low office ventilation hum, crisp dry paper slap as hardcover sketchbook snaps shut, clean metallic tap of key fob lifted from walnut table, firm chair scrape and decisive leather footsteps on concrete floor. Completely silent human actor on screen (no spoken words, no lip movement, no subtitles).\n\nPOSITIVE LOCKS: Five natural fingers per hand, accurate realistic human hand anatomy, natural relaxed joints and believable solid grip on props; zero extra fingers, zero fused fingers, zero twisted wrists. Preserve exact 1:1 silhouette, Coupe-SUV roofline, flush door handles, winged V-LED front and rear lighting signature, 20-inch machined alloy wheels, and metallic Zenith Grey paint color of the real VinFast VF 7 from Image references while keeping license plates, badges, displays, and signage completely blank or naturally defocused. Use the sheets and plates for identity, design and layout only; never copy their panels or grey background. ZERO synthetic text, zero numbers, zero logos, zero watermarks, zero subtitles, zero UI graphics on screens, phones, paper, walls, or vehicles. Zero cartoon, zero stylized 3D rendering, zero clones.\n\nNO MUSIC LOCK: No BGM, no music of any kind (no score, instrumental, background track, or ambient pad); natural ambience and physical sound effects only."
+          }
+        },
+        {
+          "id": "vid-02",
+          "type": "video",
+          "label": "Act 1 · Rainy Lobby & VF 7 V-LED Reveal (7s · 3 shots)",
+          "position": {
+            "x": 820,
+            "y": 230
+          },
+          "config": {
+            "model": "openrouter/bytedance/seedance-2.6-flash",
+            "aspectRatio": "16:9",
+            "resolution": "720p",
+            "durationSeconds": 7,
+            "generateAudio": true,
+            "count": 1,
+            "refs": [
+              {
+                "ref": "step:img-01",
+                "caption": "Image 1: Minh casting turnaround sheet in charcoal overshirt over off-white tee"
+              },
+              {
+                "ref": "step:img-03",
+                "caption": "Image 2: Empty cool 5200K rainy modern office drop-off plate with Zenith Grey VF 7"
+              },
+              {
+                "ref": "step:m-01",
+                "caption": "Image 3: Official Zenith Grey VinFast VF 7 front three-quarter exterior reference"
+              }
+            ],
+            "prompt": "Image 1: Minh casting turnaround sheet in charcoal overshirt over off-white tee. Image 2: Empty cool 5200K rainy modern office drop-off plate with Zenith Grey VF 7. Image 3: Official Zenith Grey VinFast VF 7 front three-quarter exterior reference.\nUse the sheets and plates for identity, real-world geometry and layout only; never copy their panels or grey background.\nAmid loud rainy evening traffic glare, Minh unlocks his Zenith Grey VF 7 and its winged V-LED snaps bright across wet asphalt.\nFORMAT: photorealistic 35mm live-action cinematic commercial video, 7 seconds, 16:9. Duration: 7s. Pacing: urgent urban tempo accelerating cleanly into sharp product reveal. Cinematic level: theatrical. Prompt type: multishot. Exactly 3 shots, hard cut between them, no other cuts.\nTIME OF DAY: Cool 5200K rainy urban dusk under wet canopy and cool distant headlights; NO warm golden sunset glow, NO bright midday sunbeams.\nOPENING: Crisp 50mm over-the-shoulder shot as Minh pushes cleanly out from the glass lobby edge into the wet evening street glare inside the first 0.3 seconds.\nFINAL HOLD: the low push-in settles firmly about half a second before the end, holding on the razor-sharp illuminated white winged V-LED reflection across wet dark asphalt.\n\nLOOK (identical in every clip of this film):\n- Aesthetic: photorealistic 35mm cinematic live-action film frame — organic 35mm film grain, subtle optical halation around bright highlights, natural skin pores and fine facial micro-textures, authentic woven fabric wrinkles and worn everyday surfaces, physically accurate practical and natural light falloff, restrained theatrical color grading with natural shadow detail, cinematic depth of field (NO cartoon, NO stylized 3D animation, NO 2D ink contours, NO comic halftone screens, NO glossy CGI plastic skin, NO artificial AI HDR sheen, NO synthetic text or numbers).\n- Palette: cool desaturated slate rain 5400K-5200K in office and lobby drop-off, restrained dark cabin transition 4800K-4200K, warm amber night bridge reflections 3400K, and inviting golden tungsten home courtyard 2900K; metallic Zenith Grey VF 7 paint and charcoal wardrobe colors never drift.\n- Light: strictly one primary directional light source per scene with clean shadow falloff and explicit negative light lock preventing opposite color bleed.\n- Lens and depth: 35mm f/4-f/5.6 for wides and exterior vehicle tracking (straight rectilinear lines, no barrel or fisheye warp), 50mm f/2.0-f/2.8 for over-the-shoulder, cabin motion, and wheel chase shots, 85mm f/1.4 for tight emotional portraits and decisive hand/prop inserts (focus plane locked on eyes or prop, no focus drift or autofocus hunting).\n- Camera: Camera-Emotion Sync applied per shot; one primary physical camera move per shot (One-Move Rule); decisive real-time 1x natural commercial speed; crisp physical movement starts immediately within the first 0.3 seconds; strictly NO slow motion, NO sluggish drift, NO dreamy floating movement, NO speed ramping; never use zoom for a physical dolly move.\n- Fixed layouts: office has rain-streaked glass screen-left, walnut drafting table centered, minimalist concrete pillar screen-right; drop-off has glass canopy steps screen-left and Zenith Grey VF 7 front three-quarter center-right; cabin has thick acoustic driver door screen-left, driver-focused steering wheel and darkened blank angled 12.9-inch display centered, rain-beaded panoramic glass roof overhead, cognac-tan and charcoal leather passenger bolster screen-right; bridge sweeps screen-left to screen-right with wet fast lane foreground and amber streetlamps lining both rails; home courtyard has warm tungsten stone gate screen-left and Zenith Grey VF 7 rear three-quarter screen-right.\n\nCHARACTERS (same words every clip):\n- Minh, 29-year-old Vietnamese male architect, lean athletic build, defined natural jawline, short neat dark hair with subtle side part, calm expressive dark brown eyes, natural skin pores without airbrushing; locked wardrobe: unbuttoned structured charcoal woven overshirt (#2B303A) worn cleanly over a matte off-white crewneck cotton tee (#E8E6E1), tailored dark charcoal trousers (#1E2228), clean matte black leather derby shoes, carrying a slim matte black unbranded hardcover sketchbook.\n\nTIMELINE:\n0.0-2.2s · SHOT 1 · CAMERA: medium over-the-shoulder framing behind Minh's right shoulder, brisk handheld forward step with subtle urban tension, 50mm at f/2.0 · ACTION: Minh steps briskly onto wet dark granite steps under the glass canopy, squinting momentarily past glaring rain bokeh traffic toward his parked car · ENDS ON: steady purposeful gaze locked off-screen right.\n2.2-4.0s · SHOT 2 · CAMERA: extreme close-up hand insert, 85mm at f/1.4, focus plane locked cleanly on thumb and black fob with no focus drift, locked-off static camera · ACTION: Minh's right thumb presses once decisively onto the matte black key fob held firmly inside a relaxed five-finger palm grip · ENDS ON: firm crisp press settled cleanly.\n4.0-7.0s · SHOT 3 · CAMERA: low front three-quarter hero vehicle angle, 35mm at f/4, straight rectilinear lines, decisive linear Dolly In moving 30 cm over 3.0 seconds with no zoom · ACTION: matching Image 3 proportions 1:1 with dark sky-reflective windshield and blank dark license plate, the metallic Zenith Grey VinFast VF 7 snaps its crisp white winged V-LED daytime lightbar brightly ON across wet asphalt spray · ENDS ON: commanding lit front three-quarter hero stance held 0.5s.\n\nSOUND: Dense rainy street ambience, distant urban horn blast, tire hiss across wet asphalt, crisp heavy rain droplets hitting granite canopy, sharp tactile plastic click of key fob press, and a subtle clean electric relay snap as headlights engage. Completely silent human actor on screen (no spoken words, no lip movement, no subtitles).\n\nPOSITIVE LOCKS: Five natural fingers per hand, accurate realistic human hand anatomy, natural relaxed joints and believable solid grip on props; zero extra fingers, zero fused fingers, zero twisted wrists. Preserve exact 1:1 silhouette, Coupe-SUV roofline, flush door handles, winged V-LED front and rear lighting signature, 20-inch machined alloy wheels, and metallic Zenith Grey paint color of the real VinFast VF 7 from Image references while keeping license plates, badges, displays, and signage completely blank or naturally defocused. Use the sheets and plates for identity, design and layout only; never copy their panels or grey background. ZERO synthetic text, zero numbers, zero logos, zero watermarks, zero subtitles, zero UI graphics on screens, phones, paper, walls, or vehicles. Zero cartoon, zero stylized 3D rendering, zero clones.\n\nNO MUSIC LOCK: No BGM, no music of any kind (no score, instrumental, background track, or ambient pad); natural ambience and physical sound effects only."
+          }
+        },
+        {
+          "id": "vid-03",
+          "type": "video",
+          "label": "Act 2 · Door Shut & Instant Silence (7s · 3 shots)",
+          "position": {
+            "x": 820,
+            "y": 420
+          },
+          "config": {
+            "model": "openrouter/bytedance/seedance-2.6-flash",
+            "aspectRatio": "16:9",
+            "resolution": "720p",
+            "durationSeconds": 7,
+            "generateAudio": true,
+            "count": 1,
+            "refs": [
+              {
+                "ref": "step:img-01",
+                "caption": "Image 1: Minh casting turnaround sheet in charcoal overshirt over off-white tee"
+              },
+              {
+                "ref": "step:img-04",
+                "caption": "Image 2: Empty quiet 4800K VF 7 cabin rainy night plate with blank screen"
+              },
+              {
+                "ref": "step:m-04",
+                "caption": "Image 3: Official VinFast VF 7 minimalist cockpit interior and steering wheel reference"
+              }
+            ],
+            "prompt": "Image 1: Minh casting turnaround sheet in charcoal overshirt over off-white tee. Image 2: Empty quiet 4800K VF 7 cabin rainy night plate with blank screen. Image 3: Official VinFast VF 7 minimalist cockpit interior and steering wheel reference.\nUse the sheets and plates for identity, real-world geometry and layout only; never copy their panels or grey background.\nMinh slides inside the VF 7 and pulls the heavy acoustic door shut, instantaneously cutting out the city storm into hushed stillness.\nFORMAT: photorealistic 35mm live-action cinematic commercial video, 7 seconds, 16:9. Duration: 7s. Pacing: crisp fast entry snapping hard into one deliberate 2.7-second silence contrast beat. Cinematic level: theatrical. Prompt type: multishot. Exactly 3 shots, hard cut between them, no other cuts.\nTIME OF DAY: Cool 4800K rainy night filtering softly through tinted cabin glass and wet panoramic roof; NO harsh fluorescent overhead, NO midday sun.\nOPENING: Interior wide 35mm cabin frame capturing rain noise pouring in as Minh swings swiftly into the driver seat inside the first 0.3 seconds.\nFINAL HOLD: the calm stillness holds steady through the last half second with only subtle natural chest breathing and tiny distant rain beads outside silent glass.\n\nLOOK (identical in every clip of this film):\n- Aesthetic: photorealistic 35mm cinematic live-action film frame — organic 35mm film grain, subtle optical halation around bright highlights, natural skin pores and fine facial micro-textures, authentic woven fabric wrinkles and worn everyday surfaces, physically accurate practical and natural light falloff, restrained theatrical color grading with natural shadow detail, cinematic depth of field (NO cartoon, NO stylized 3D animation, NO 2D ink contours, NO comic halftone screens, NO glossy CGI plastic skin, NO artificial AI HDR sheen, NO synthetic text or numbers).\n- Palette: cool desaturated slate rain 5400K-5200K in office and lobby drop-off, restrained dark cabin transition 4800K-4200K, warm amber night bridge reflections 3400K, and inviting golden tungsten home courtyard 2900K; metallic Zenith Grey VF 7 paint and charcoal wardrobe colors never drift.\n- Light: strictly one primary directional light source per scene with clean shadow falloff and explicit negative light lock preventing opposite color bleed.\n- Lens and depth: 35mm f/4-f/5.6 for wides and exterior vehicle tracking (straight rectilinear lines, no barrel or fisheye warp), 50mm f/2.0-f/2.8 for over-the-shoulder, cabin motion, and wheel chase shots, 85mm f/1.4 for tight emotional portraits and decisive hand/prop inserts (focus plane locked on eyes or prop, no focus drift or autofocus hunting).\n- Camera: Camera-Emotion Sync applied per shot; one primary physical camera move per shot (One-Move Rule); decisive real-time 1x natural commercial speed; crisp physical movement starts immediately within the first 0.3 seconds; strictly NO slow motion, NO sluggish drift, NO dreamy floating movement, NO speed ramping; never use zoom for a physical dolly move.\n- Fixed layouts: office has rain-streaked glass screen-left, walnut drafting table centered, minimalist concrete pillar screen-right; drop-off has glass canopy steps screen-left and Zenith Grey VF 7 front three-quarter center-right; cabin has thick acoustic driver door screen-left, driver-focused steering wheel and darkened blank angled 12.9-inch display centered, rain-beaded panoramic glass roof overhead, cognac-tan and charcoal leather passenger bolster screen-right; bridge sweeps screen-left to screen-right with wet fast lane foreground and amber streetlamps lining both rails; home courtyard has warm tungsten stone gate screen-left and Zenith Grey VF 7 rear three-quarter screen-right.\n\nCHARACTERS (same words every clip):\n- Minh, 29-year-old Vietnamese male architect, lean athletic build, defined natural jawline, short neat dark hair with subtle side part, calm expressive dark brown eyes, natural skin pores without airbrushing; locked wardrobe: unbuttoned structured charcoal woven overshirt (#2B303A) worn cleanly over a matte off-white crewneck cotton tee (#E8E6E1), tailored dark charcoal trousers (#1E2228), clean matte black leather derby shoes, carrying a slim matte black unbranded hardcover sketchbook.\n\nTIMELINE:\n0.0-2.3s · SHOT 1 · CAMERA: interior cabin wide looking across center console toward driver doorway, 35mm at f/2.8, locked-off static camera · ACTION: matching Image 3 dashboard geometry with completely dark blank central screen, Minh slips smoothly and decisively into the driver seat and sets his black sketchbook neatly on the passenger bolster · ENDS ON: seated upright reaching cleanly for open door pull.\n2.3-4.3s · SHOT 2 · CAMERA: tight driver door-pull hand insert, 85mm at f/1.4, focus plane locked cleanly on left hand and acoustic door trim with no focus drift, locked-off static camera · ACTION: Minh's left hand grips the interior handle firmly with five natural fingers and pulls the thick acoustic car door decisively shut against the seal · ENDS ON: heavy solid flush latch closure.\n4.3-7.0s · SHOT 3 · CAMERA: tight eye-level driver close-up inside silent sealed cabin, 85mm at f/1.4, focus plane locked sharply on Minh's eyes with no focus drift, locked-off static camera · ACTION: deliberate 2.7-second silent contrast beat; both of Minh's hands rest calmly on the sculpted steering wheel rim out of lower frame edge, his shoulders drop cleanly, and he takes one quiet unhurried breath as outside noise vanishes · ENDS ON: poised serene gaze held solidly 0.5s.\n\nSOUND: From 0.0 to 3.7 seconds: loud rushing street rain and muffled traffic pouring through open car door, rustle of woven jacket. At 3.7 seconds: crisp solid low-frequency acoustic thud of heavy SUV door sealing tight. From 3.8 to 7.0 seconds: abrupt dramatic drop into near-total hushed cabin silence with only faint distant insulated rain tick. Completely silent human actor on screen (no spoken words, no lip movement, no subtitles).\n\nPOSITIVE LOCKS: Five natural fingers per hand, accurate realistic human hand anatomy, natural relaxed joints and believable solid grip on props; zero extra fingers, zero fused fingers, zero twisted wrists. Preserve exact 1:1 silhouette, Coupe-SUV roofline, flush door handles, winged V-LED front and rear lighting signature, 20-inch machined alloy wheels, and metallic Zenith Grey paint color of the real VinFast VF 7 from Image references while keeping license plates, badges, displays, and signage completely blank or naturally defocused. Use the sheets and plates for identity, design and layout only; never copy their panels or grey background. ZERO synthetic text, zero numbers, zero logos, zero watermarks, zero subtitles, zero UI graphics on screens, phones, paper, walls, or vehicles. Zero cartoon, zero stylized 3D rendering, zero clones.\n\nNO MUSIC LOCK: No BGM, no music of any kind (no score, instrumental, background track, or ambient pad); natural ambience and physical sound effects only."
+          }
+        },
+        {
+          "id": "vid-04",
+          "type": "video",
+          "label": "Act 2 · Panoramic Roof & Crisp Launch (6s · 3 shots)",
+          "position": {
+            "x": 820,
+            "y": 610
+          },
+          "config": {
+            "model": "openrouter/bytedance/seedance-2.6-flash",
+            "aspectRatio": "16:9",
+            "resolution": "720p",
+            "durationSeconds": 6,
+            "generateAudio": true,
+            "count": 1,
+            "refs": [
+              {
+                "ref": "step:img-01",
+                "caption": "Image 1: Minh casting turnaround sheet in charcoal overshirt over off-white tee"
+              },
+              {
+                "ref": "step:img-04",
+                "caption": "Image 2: Empty quiet 4800K VF 7 cabin rainy night plate with blank screen"
+              },
+              {
+                "ref": "step:m-04",
+                "caption": "Image 3: Official VinFast VF 7 minimalist cockpit interior and steering wheel reference"
+              }
+            ],
+            "prompt": "Image 1: Minh casting turnaround sheet in charcoal overshirt over off-white tee. Image 2: Empty quiet 4800K VF 7 cabin rainy night plate with blank screen. Image 3: Official VinFast VF 7 minimalist cockpit interior and steering wheel reference.\nUse the sheets and plates for identity, real-world geometry and layout only; never copy their panels or grey background.\nBeneath rain droplets on the panoramic glass roof, Minh shifts decisively into drive and reclaims his pace.\nFORMAT: photorealistic 35mm live-action cinematic commercial video, 6 seconds, 16:9. Duration: 6s. Pacing: tight confident forward momentum, crisp hard cuts. Cinematic level: theatrical. Prompt type: multishot. Exactly 3 shots, hard cut between them, no other cuts.\nTIME OF DAY: Night cabin transition 4800K cool rain shifting gently toward 4200K warm distant streetlamp reflections; NO bright harsh daylight, NO neon disco glow.\nOPENING: Crisp upward 50mm interior view of glistening rain beads across the dark panoramic glass roof already moving past amber bokeh light inside the first 0.3 seconds.\nFINAL HOLD: the confident front-quarter close-up lands firmly half a second before the end as warm amber light begins gliding smoothly across Minh's calm brow.\n\nLOOK (identical in every clip of this film):\n- Aesthetic: photorealistic 35mm cinematic live-action film frame — organic 35mm film grain, subtle optical halation around bright highlights, natural skin pores and fine facial micro-textures, authentic woven fabric wrinkles and worn everyday surfaces, physically accurate practical and natural light falloff, restrained theatrical color grading with natural shadow detail, cinematic depth of field (NO cartoon, NO stylized 3D animation, NO 2D ink contours, NO comic halftone screens, NO glossy CGI plastic skin, NO artificial AI HDR sheen, NO synthetic text or numbers).\n- Palette: cool desaturated slate rain 5400K-5200K in office and lobby drop-off, restrained dark cabin transition 4800K-4200K, warm amber night bridge reflections 3400K, and inviting golden tungsten home courtyard 2900K; metallic Zenith Grey VF 7 paint and charcoal wardrobe colors never drift.\n- Light: strictly one primary directional light source per scene with clean shadow falloff and explicit negative light lock preventing opposite color bleed.\n- Lens and depth: 35mm f/4-f/5.6 for wides and exterior vehicle tracking (straight rectilinear lines, no barrel or fisheye warp), 50mm f/2.0-f/2.8 for over-the-shoulder, cabin motion, and wheel chase shots, 85mm f/1.4 for tight emotional portraits and decisive hand/prop inserts (focus plane locked on eyes or prop, no focus drift or autofocus hunting).\n- Camera: Camera-Emotion Sync applied per shot; one primary physical camera move per shot (One-Move Rule); decisive real-time 1x natural commercial speed; crisp physical movement starts immediately within the first 0.3 seconds; strictly NO slow motion, NO sluggish drift, NO dreamy floating movement, NO speed ramping; never use zoom for a physical dolly move.\n- Fixed layouts: office has rain-streaked glass screen-left, walnut drafting table centered, minimalist concrete pillar screen-right; drop-off has glass canopy steps screen-left and Zenith Grey VF 7 front three-quarter center-right; cabin has thick acoustic driver door screen-left, driver-focused steering wheel and darkened blank angled 12.9-inch display centered, rain-beaded panoramic glass roof overhead, cognac-tan and charcoal leather passenger bolster screen-right; bridge sweeps screen-left to screen-right with wet fast lane foreground and amber streetlamps lining both rails; home courtyard has warm tungsten stone gate screen-left and Zenith Grey VF 7 rear three-quarter screen-right.\n\nCHARACTERS (same words every clip):\n- Minh, 29-year-old Vietnamese male architect, lean athletic build, defined natural jawline, short neat dark hair with subtle side part, calm expressive dark brown eyes, natural skin pores without airbrushing; locked wardrobe: unbuttoned structured charcoal woven overshirt (#2B303A) worn cleanly over a matte off-white crewneck cotton tee (#E8E6E1), tailored dark charcoal trousers (#1E2228), clean matte black leather derby shoes, carrying a slim matte black unbranded hardcover sketchbook.\n\nTIMELINE:\n0.0-2.0s · SHOT 1 · CAMERA: upward interior angle framing wide panoramic glass roof, 50mm at f/2.0, crisp steady pan-tilt right 12 degrees over 2.0 seconds · ACTION: sharp bright amber streetlamp bokeh streaks cleanly across rain droplets resting on the dark tinted panoramic glass overhead · ENDS ON: luminous wet glass geometry gliding into motion.\n2.0-3.8s · SHOT 2 · CAMERA: tight center-console hand insert matching Image 3 selector layout, 85mm at f/1.4, focus plane locked cleanly on hand and dark matte console with no focus drift, locked-off static camera · ACTION: Minh's right index finger presses firmly once on the clean minimalist drive selector button with natural relaxed five-finger anatomy, keeping the central angled display completely dark blank glass · ENDS ON: clean settled press withdrawing slightly.\n3.8-6.0s · SHOT 3 · CAMERA: front-quarter cabin close-up framing Minh calmly behind the wheel, 50mm at f/2.0, steady linear Dolly Back moving 10 cm over 2.2 seconds with no zoom · ACTION: Minh lifts eyes confidently straight ahead onto the road, jaw relaxed and focused as soft warm 4200K passing street light sweeps briskly across his face and collar · ENDS ON: composed resolute expression held 0.4s.\n\nSOUND: Whisper-quiet sealed cabin interior room tone, subtle crisp soft tactile button click on center console, very faint smooth silent electric motor hum rising gently as tires roll forward over damp stone. Completely silent human actor on screen (no spoken words, no lip movement, no subtitles).\n\nPOSITIVE LOCKS: Five natural fingers per hand, accurate realistic human hand anatomy, natural relaxed joints and believable solid grip on props; zero extra fingers, zero fused fingers, zero twisted wrists. Preserve exact 1:1 silhouette, Coupe-SUV roofline, flush door handles, winged V-LED front and rear lighting signature, 20-inch machined alloy wheels, and metallic Zenith Grey paint color of the real VinFast VF 7 from Image references while keeping license plates, badges, displays, and signage completely blank or naturally defocused. Use the sheets and plates for identity, design and layout only; never copy their panels or grey background. ZERO synthetic text, zero numbers, zero logos, zero watermarks, zero subtitles, zero UI graphics on screens, phones, paper, walls, or vehicles. Zero cartoon, zero stylized 3D rendering, zero clones.\n\nNO MUSIC LOCK: No BGM, no music of any kind (no score, instrumental, background track, or ambient pad); natural ambience and physical sound effects only."
+          }
+        },
+        {
+          "id": "vid-05",
+          "type": "video",
+          "label": "Act 3 · Pure-Car VF 7 Night Bridge Run (8s · 3 shots)",
+          "position": {
+            "x": 820,
+            "y": 800
+          },
+          "config": {
+            "model": "openrouter/bytedance/seedance-2.6-flash",
+            "aspectRatio": "16:9",
+            "resolution": "720p",
+            "durationSeconds": 8,
+            "generateAudio": true,
+            "count": 1,
+            "refs": [
+              {
+                "ref": "step:m-02",
+                "caption": "Image 1: Official Zenith Grey VinFast VF 7 side profile silhouette reference"
+              },
+              {
+                "ref": "step:m-03",
+                "caption": "Image 2: Official Zenith Grey VinFast VF 7 rear three-quarter exterior reference"
+              },
+              {
+                "ref": "step:img-05",
+                "caption": "Image 3: Empty warm 3400K wet elevated urban night bridge plate"
+              }
+            ],
+            "prompt": "Image 1: Official Zenith Grey VinFast VF 7 side profile silhouette reference. Image 2: Official Zenith Grey VinFast VF 7 rear three-quarter exterior reference. Image 3: Empty warm 3400K wet elevated urban night bridge plate.\nUse the sheets and plates for identity, real-world geometry and layout only; never copy their panels or grey background.\nPure exterior hero sequence: the Zenith Grey VF 7 surges effortlessly across the wet amber-lit urban bridge at decisive real-time speed.\nFORMAT: photorealistic 35mm live-action cinematic commercial video, 8 seconds, 16:9. Duration: 8s. Pacing: high-confidence automotive commercial energy, rapid decisive cuts, crisp motion. Cinematic level: theatrical. Prompt type: multishot. Exactly 3 shots, hard cut between them, no other cuts.\nTIME OF DAY: Warm 3400K amber night streetlamp reflections gleaming on wet dark riverfront bridge asphalt; NO midday sunlight, NO colorful neon wash.\nOPENING: Razor-sharp 35mm low parallel lateral tracking shot ALREADY matching the brisk speed of the Zenith Grey VF 7 sweeping left-to-right at frame 1.\nFINAL HOLD: the rear three-quarter hero shot locks firmly onto the glowing red winged V-taillight slicing cleanly down the wet amber lane half a second before end.\n\nLOOK (identical in every clip of this film):\n- Aesthetic: photorealistic 35mm cinematic live-action film frame — organic 35mm film grain, subtle optical halation around bright highlights, natural skin pores and fine facial micro-textures, authentic woven fabric wrinkles and worn everyday surfaces, physically accurate practical and natural light falloff, restrained theatrical color grading with natural shadow detail, cinematic depth of field (NO cartoon, NO stylized 3D animation, NO 2D ink contours, NO comic halftone screens, NO glossy CGI plastic skin, NO artificial AI HDR sheen, NO synthetic text or numbers).\n- Palette: cool desaturated slate rain 5400K-5200K in office and lobby drop-off, restrained dark cabin transition 4800K-4200K, warm amber night bridge reflections 3400K, and inviting golden tungsten home courtyard 2900K; metallic Zenith Grey VF 7 paint and charcoal wardrobe colors never drift.\n- Light: strictly one primary directional light source per scene with clean shadow falloff and explicit negative light lock preventing opposite color bleed.\n- Lens and depth: 35mm f/4-f/5.6 for wides and exterior vehicle tracking (straight rectilinear lines, no barrel or fisheye warp), 50mm f/2.0-f/2.8 for over-the-shoulder, cabin motion, and wheel chase shots, 85mm f/1.4 for tight emotional portraits and decisive hand/prop inserts (focus plane locked on eyes or prop, no focus drift or autofocus hunting).\n- Camera: Camera-Emotion Sync applied per shot; one primary physical camera move per shot (One-Move Rule); decisive real-time 1x natural commercial speed; crisp physical movement starts immediately within the first 0.3 seconds; strictly NO slow motion, NO sluggish drift, NO dreamy floating movement, NO speed ramping; never use zoom for a physical dolly move.\n- Fixed layouts: office has rain-streaked glass screen-left, walnut drafting table centered, minimalist concrete pillar screen-right; drop-off has glass canopy steps screen-left and Zenith Grey VF 7 front three-quarter center-right; cabin has thick acoustic driver door screen-left, driver-focused steering wheel and darkened blank angled 12.9-inch display centered, rain-beaded panoramic glass roof overhead, cognac-tan and charcoal leather passenger bolster screen-right; bridge sweeps screen-left to screen-right with wet fast lane foreground and amber streetlamps lining both rails; home courtyard has warm tungsten stone gate screen-left and Zenith Grey VF 7 rear three-quarter screen-right.\n\nCHARACTERS (same words every clip):\n- None visible in frame (pure exterior vehicle hero run; dark sky-reflective tinted windows conceal the interior completely so zero driver or passenger faces appear).\n\nTIMELINE:\n0.0-2.8s · SHOT 1 · CAMERA: low lateral side-profile tracking camera, 35mm at f/4, straight rectilinear lines, fast smooth parallel Dolly Right matching brisk real-time car speed · ACTION: matching Image 1 exact Coupe-SUV roofline, flush handles, and metallic Zenith Grey paint with dark tinted windows showing zero faces, the VF 7 accelerates crisply left-to-right across the wet bridge of Image 3 as amber lamps streak vividly down the sculpted flank · ENDS ON: crisp mid-stride aerodynamic profile.\n2.8-5.3s · SHOT 2 · CAMERA: low rear-flank alloy wheel chase shot, 50mm at f/2.8, fast forward tracking shot running parallel to the rear quarter panel · ACTION: the 20-inch machined alloy wheel rotates cleanly at real-time highway speed slicing sharp fine mist ribbons through thin wet tarmac reflections glowing golden amber · ENDS ON: taut dynamic wheel-and-haunch momentum.\n5.3-8.0s · SHOT 3 · CAMERA: sweeping rear three-quarter hero chase angle matching Image 2 geometry 1:1, 35mm at f/4, straight rectilinear lines, brisk forward chase track holding steady separation · ACTION: the Zenith Grey VF 7 pulls cleanly ahead down the open center bridge lane with blank dark plate, its razor-sharp red winged V-LED taillight stretching vividly across the wet asphalt mirror · ENDS ON: commanding clean rear hero composition held 0.5s.\n\nSOUND: Crisp aerodynamic wind rush gliding cleanly past sleek car body, smooth rhythmic hiss of wide tires cutting briskly across wet bridge asphalt, subtle deep refined silent electric torque whirr — strictly ZERO loud exhaust roar or engine revving. No spoken words, no voices, no subtitles.\n\nPOSITIVE LOCKS: Five natural fingers per hand, accurate realistic human hand anatomy, natural relaxed joints and believable solid grip on props; zero extra fingers, zero fused fingers, zero twisted wrists. Preserve exact 1:1 silhouette, Coupe-SUV roofline, flush door handles, winged V-LED front and rear lighting signature, 20-inch machined alloy wheels, and metallic Zenith Grey paint color of the real VinFast VF 7 from Image references while keeping license plates, badges, displays, and signage completely blank or naturally defocused. Use the sheets and plates for identity, design and layout only; never copy their panels or grey background. ZERO synthetic text, zero numbers, zero logos, zero watermarks, zero subtitles, zero UI graphics on screens, phones, paper, walls, or vehicles. Zero cartoon, zero stylized 3D rendering, zero clones.\n\nNO MUSIC LOCK: No BGM, no music of any kind (no score, instrumental, background track, or ambient pad); natural ambience and physical sound effects only."
+          }
+        },
+        {
+          "id": "vid-06",
+          "type": "video",
+          "label": "Act 3 · Warm Home Arrival & Calm Smile (7s · 3 shots)",
+          "position": {
+            "x": 820,
+            "y": 990
+          },
+          "config": {
+            "model": "openrouter/bytedance/seedance-2.6-flash",
+            "aspectRatio": "16:9",
+            "resolution": "720p",
+            "durationSeconds": 7,
+            "generateAudio": true,
+            "count": 1,
+            "refs": [
+              {
+                "ref": "step:img-01",
+                "caption": "Image 1: Minh casting turnaround sheet in charcoal overshirt over off-white tee"
+              },
+              {
+                "ref": "step:img-06",
+                "caption": "Image 2: Empty warm 2900K home courtyard plate with Zenith Grey VF 7 rear"
+              },
+              {
+                "ref": "step:m-03",
+                "caption": "Image 3: Official Zenith Grey VinFast VF 7 rear three-quarter exterior reference"
+              }
+            ],
+            "prompt": "Image 1: Minh casting turnaround sheet in charcoal overshirt over off-white tee. Image 2: Empty warm 2900K home courtyard plate with Zenith Grey VF 7 rear. Image 3: Official Zenith Grey VinFast VF 7 rear three-quarter exterior reference.\nUse the sheets and plates for identity, real-world geometry and layout only; never copy their panels or grey background.\nArriving at a calm golden-lit courtyard, Minh steps out restored and lighter — full visual contrast to the cold opening office.\nFORMAT: photorealistic 35mm live-action cinematic commercial video, 7 seconds, 16:9. Duration: 7s. Pacing: grounded warm commercial resolution with clean decisive beats. Cinematic level: theatrical. Prompt type: multishot. Exactly 3 shots, hard cut between them, no other cuts.\nTIME OF DAY: Warm 2900K golden tungsten home gate light illuminating wet basalt courtyard stones after rain; NO harsh cool fluorescent overhead, NO daylight outside.\nOPENING: Wide 35mm establishing courtyard frame as the Zenith Grey VF 7 rolls smoothly to a crisp controlled halt right beside the warm stone gate inside the first 0.3 seconds.\nFINAL HOLD: Minh's calm genuine exhale smile lands softly half a second before the end against warm golden bokeh and the subtle rear V-LED glow of the parked VF 7.\n\nLOOK (identical in every clip of this film):\n- Aesthetic: photorealistic 35mm cinematic live-action film frame — organic 35mm film grain, subtle optical halation around bright highlights, natural skin pores and fine facial micro-textures, authentic woven fabric wrinkles and worn everyday surfaces, physically accurate practical and natural light falloff, restrained theatrical color grading with natural shadow detail, cinematic depth of field (NO cartoon, NO stylized 3D animation, NO 2D ink contours, NO comic halftone screens, NO glossy CGI plastic skin, NO artificial AI HDR sheen, NO synthetic text or numbers).\n- Palette: cool desaturated slate rain 5400K-5200K in office and lobby drop-off, restrained dark cabin transition 4800K-4200K, warm amber night bridge reflections 3400K, and inviting golden tungsten home courtyard 2900K; metallic Zenith Grey VF 7 paint and charcoal wardrobe colors never drift.\n- Light: strictly one primary directional light source per scene with clean shadow falloff and explicit negative light lock preventing opposite color bleed.\n- Lens and depth: 35mm f/4-f/5.6 for wides and exterior vehicle tracking (straight rectilinear lines, no barrel or fisheye warp), 50mm f/2.0-f/2.8 for over-the-shoulder, cabin motion, and wheel chase shots, 85mm f/1.4 for tight emotional portraits and decisive hand/prop inserts (focus plane locked on eyes or prop, no focus drift or autofocus hunting).\n- Camera: Camera-Emotion Sync applied per shot; one primary physical camera move per shot (One-Move Rule); decisive real-time 1x natural commercial speed; crisp physical movement starts immediately within the first 0.3 seconds; strictly NO slow motion, NO sluggish drift, NO dreamy floating movement, NO speed ramping; never use zoom for a physical dolly move.\n- Fixed layouts: office has rain-streaked glass screen-left, walnut drafting table centered, minimalist concrete pillar screen-right; drop-off has glass canopy steps screen-left and Zenith Grey VF 7 front three-quarter center-right; cabin has thick acoustic driver door screen-left, driver-focused steering wheel and darkened blank angled 12.9-inch display centered, rain-beaded panoramic glass roof overhead, cognac-tan and charcoal leather passenger bolster screen-right; bridge sweeps screen-left to screen-right with wet fast lane foreground and amber streetlamps lining both rails; home courtyard has warm tungsten stone gate screen-left and Zenith Grey VF 7 rear three-quarter screen-right.\n\nCHARACTERS (same words every clip):\n- Minh, 29-year-old Vietnamese male architect, lean athletic build, defined natural jawline, short neat dark hair with subtle side part, calm expressive dark brown eyes, natural skin pores without airbrushing; locked wardrobe: unbuttoned structured charcoal woven overshirt (#2B303A) worn cleanly over a matte off-white crewneck cotton tee (#E8E6E1), tailored dark charcoal trousers (#1E2228), clean matte black leather derby shoes, carrying a slim matte black unbranded hardcover sketchbook.\n\nTIMELINE:\n0.0-2.4s · SHOT 1 · CAMERA: wide courtyard establishing framing, 35mm at f/4, straight rectilinear lines, locked-off static camera · ACTION: matching Image 3 exact rear three-quarter geometry with blank dark plate and glowing red winged V-LED taillight, the Zenith Grey VF 7 glides briskly into the warm 2900K courtyard of Image 2 and settles cleanly to a firm poised stop · ENDS ON: crisp parked stance reflecting golden light on wet basalt.\n2.4-4.6s · SHOT 2 · CAMERA: medium side-rear tracking shot, 50mm at f/2.0, short crisp lateral track left moving 25 cm over 2.2 seconds with no zoom · ACTION: Minh steps out briskly holding his matte black sketchbook securely in his right hand and closes the driver door firmly once with his left hand (five natural fingers on each hand) · ENDS ON: composed upright posture turning slightly toward the warm doorway.\n4.6-7.0s · SHOT 3 · CAMERA: tight warm portrait close-up, 85mm at f/1.4, focus plane locked cleanly on Minh's eyes with creamy golden bokeh and soft VF 7 silhouette behind him, locked-off static camera · ACTION: bathed in gentle 2900K tungsten light, Minh's shoulders drop warmly as he lets out a small genuine relieved smile and turns toward the home entrance · ENDS ON: tranquil grounded warm expression held 0.5s.\n\nSOUND: Quiet damp residential courtyard night ambience, gentle tires rolling smoothly onto wet stone and stopping silently, crisp solid muffled thud of car door shutting gently, two firm calm footsteps on wet basalt paving, faint evening breeze rustling garden leaves. Completely silent human actor on screen (no spoken words, no lip movement, no subtitles).\n\nPOSITIVE LOCKS: Five natural fingers per hand, accurate realistic human hand anatomy, natural relaxed joints and believable solid grip on props; zero extra fingers, zero fused fingers, zero twisted wrists. Preserve exact 1:1 silhouette, Coupe-SUV roofline, flush door handles, winged V-LED front and rear lighting signature, 20-inch machined alloy wheels, and metallic Zenith Grey paint color of the real VinFast VF 7 from Image references while keeping license plates, badges, displays, and signage completely blank or naturally defocused. Use the sheets and plates for identity, design and layout only; never copy their panels or grey background. ZERO synthetic text, zero numbers, zero logos, zero watermarks, zero subtitles, zero UI graphics on screens, phones, paper, walls, or vehicles. Zero cartoon, zero stylized 3D rendering, zero clones.\n\nNO MUSIC LOCK: No BGM, no music of any kind (no score, instrumental, background track, or ambient pad); natural ambience and physical sound effects only."
+          }
+        },
+        {
+          "id": "spk-01",
+          "type": "speech",
+          "label": "VO 1 · Opening City Pressure",
+          "position": {
+            "x": 820,
+            "y": 1190
+          },
+          "config": {
+            "model": "elevenlabs/eleven-v4",
+            "voice": "george",
+            "language": "vi",
+            "prompt": "[tired, subtle exhale] Cả ngày... [short pause] thành phố bắt bạn chạy theo nhịp của nó."
+          }
+        },
+        {
+          "id": "spk-02",
+          "type": "speech",
+          "label": "VO 2 · Quiet Cabin Reveal",
+          "position": {
+            "x": 820,
+            "y": 1350
+          },
+          "config": {
+            "model": "elevenlabs/eleven-v4",
+            "voice": "george",
+            "language": "vi",
+            "prompt": "[soft, calm, intimate] Cho đến khi bạn khép cửa lại... [short pause] giữ lấy khoảng lặng của riêng mình."
+          }
+        },
+        {
+          "id": "spk-03",
+          "type": "speech",
+          "label": "VO 3 · Decisive Acceleration",
+          "position": {
+            "x": 820,
+            "y": 1510
+          },
+          "config": {
+            "model": "elevenlabs/eleven-v4",
+            "voice": "george",
+            "language": "vi",
+            "prompt": "[calm, confident, crisp] Không cần ồn ào... [short pause] để bứt tốc."
+          }
+        },
+        {
+          "id": "spk-04",
+          "type": "speech",
+          "label": "VO 4 · Brand Closing Line",
+          "position": {
+            "x": 820,
+            "y": 1670
+          },
+          "config": {
+            "model": "elevenlabs/eleven-v4",
+            "voice": "george",
+            "language": "vi",
+            "prompt": "[warm, grounded, assured] VinFast VF 7. [short pause] Tách khỏi ồn ào, làm chủ nhịp riêng."
+          }
+        },
+        {
+          "id": "mus-01",
+          "type": "music",
+          "label": "Score · Modern Commercial Cue (Lyria 4)",
+          "position": {
+            "x": 820,
+            "y": 1850
+          },
+          "config": {
+            "model": "google/lyria-4",
+            "refs": [],
+            "prompt": "Instrumental modern theatrical automotive 35mm commercial film score, 45 seconds total, strictly NO vocals, NO singing, NO lyrics, NO speech. Clean contemporary acoustic-electronic hybrid leaving clear midrange headroom for spoken Vietnamese voiceover and crisp Foley: restrained felt piano, crisp solo cello, subtle taut pulsing low synth bass, and refined warm acoustic string resolution.\n\nSTRUCTURE (sync to post-edit timestamps):\n0:00-0:07 [sparse muted low pulse under cool evening pressure, light airy tension]\n0:07-0:15 [tighter rising rhythmic string ostinato accelerating cleanly toward the car door]\n0:15-0:20 [COMPLETE DEAD SILENCE — hard stop matching heavy car door acoustic isolation beat]\n0:20-0:26 [warm intimate single felt piano chord re-entry blooming smoothly with soft solo cello]\n0:26-0:36 [crisp confident modern cello and minimal clean pulse driving the night bridge run decisively]\n0:36-0:43.5 [warm resolved acoustic chord tapering cleanly to silence 1.5s before end-card logo]"
+          }
+        },
+        {
+          "id": "f01",
+          "type": "agent",
+          "label": "★ F_MASTER · Creative Set (16:9 + 9:16 + 2K KV)",
+          "position": {
+            "x": 1300,
+            "y": 540
+          },
+          "config": {
+            "prompt": "Deterministic FFmpeg + Pillow finishing step producing a complete 3-asset Commercial Creative Set for V-Film demo (VinFast VF 7 Zenith Grey — 'Khoảng Lặng Trước Khi Bứt Tốc').\n\nWIRED INPUTS:\n- @[Act 1 · Office Pressure & Departure (7s · 3 shots)](step:vid-01)\n- @[Act 1 · Rainy Lobby & VF 7 V-LED Reveal (7s · 3 shots)](step:vid-02)\n- @[Act 2 · Door Shut & Instant Silence (7s · 3 shots)](step:vid-03)\n- @[Act 2 · Panoramic Roof & Crisp Launch (6s · 3 shots)](step:vid-04)\n- @[Act 3 · Pure-Car VF 7 Night Bridge Run (8s · 3 shots)](step:vid-05)\n- @[Act 3 · Warm Home Arrival & Calm Smile (7s · 3 shots)](step:vid-06)\n- @[VO 1 · Opening City Pressure](step:spk-01)\n- @[VO 2 · Quiet Cabin Reveal](step:spk-02)\n- @[VO 3 · Decisive Acceleration](step:spk-03)\n- @[VO 4 · Brand Closing Line](step:spk-04)\n- @[Score · Modern Commercial Cue (Lyria 4)](step:mus-01)\n- @[Stage 0 · VinFast Logo White PNG](step:m-05)\n\nEXACT ASSEMBLY RECIPE:\n1. Probe every clip, voice track, and music file via ffprobe. Normalize video clips to 1920x1080, 24fps, yuv420p, setsar=1, stereo 48kHz.\n2. Concatenate clips strictly with 0-frame hard cuts in narrative order (trim any stiff leading frames >0.15s cleanly so motion starts crisply on frame 1).\n3. MANDATORY FREEZE TRIM on the night bridge video (vid-05 / Amber Riverfront Bridge): trim cleanly at 6.80s (trim=start=0.10:end=6.80, keeping ~6.70s of active moving footage) to completely cut off the stall/freeze at 7-8s, hard-cutting directly into the courtyard arrival clip (vid-06) while the car is still moving smoothly.\n4. Signature acoustic isolation edit inside the third clip (vid-03) right at the heavy door latch thud: hard-mute external rain/traffic bed cleanly for ~2.5s and align the silence gap of the music score so the cabin sounds dead quiet.\n5. Place the 4 Vietnamese Eleven v4 (george) voiceover tracks cleanly on the trimmed ~40.7s picture timeline (plus 3.0s End-Card = ~43.7s total): VO 1 at 1.0s (V1 office), VO 2 at 17.2s (right after V3 door-shut silence drop), VO 3 at 28.2s (inside trimmed V5 bridge), VO 4 at 35.2s (inside V6 warm courtyard, finishing cleanly before the 40.7-43.7s End-Card).\n6. Mix 3 audio layers: Vietnamese Voiceover centered dry (-16 LUFS), clip Foley bed (-24 LUFS, 0.02s micro-fades at cuts), and Lyria 4 music (if available) attenuated -10dB with sidechaincompress under voiceover.\n7. Composite crisp pixel-sharp UTF-8 Vietnamese subtitles (Be Vietnam Pro / Noto Sans / DejaVu Sans / Liberation Sans), zero AI-drawn text, and append a 3.0s clean dark charcoal (#11161D) End-Card displaying the real white transparent VinFast wordmark PNG, tagline 'Tách khỏi ồn ào. Làm chủ nhịp riêng. · VinFast VF 7', and transparent disclaimer 'Bản demo tiền kỳ trên quy trình Vita Dream — không phải TVC phát hành chính thức · Made with Vita Dream'.\n8. Apply subtle unifying film micro-grade (eq=contrast=1.03:saturation=1.02).\n\nOUTPUT: return ONLY 3 final files — no intermediate scratch WAV/MP4 files:\n- final_master_16x9.mp4 (1920x1080, 24fps, ~43-44s, libx264 crf 18, AAC 192k 48kHz)\n- social_cutdown_30s_9x16.mp4 (1080x1920, 24fps, 30s vertical hook -> door-silence -> bridge -> calm smile + vertical end-card, face-safe crop)\n- key_visual_poster_2k.png (2048px wide print-ready poster pulled from the sharpest VF 7 hero frame with dark gradient scrim, crisp Vietnamese headline, transparent VinFast logo, and demo disclaimer)."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-img-01-vid-01",
+          "source": "img-01",
+          "target": "vid-01"
+        },
+        {
+          "id": "e-img-02-vid-01",
+          "source": "img-02",
+          "target": "vid-01"
+        },
+        {
+          "id": "e-img-01-vid-02",
+          "source": "img-01",
+          "target": "vid-02"
+        },
+        {
+          "id": "e-img-03-vid-02",
+          "source": "img-03",
+          "target": "vid-02"
+        },
+        {
+          "id": "e-m-01-vid-02",
+          "source": "m-01",
+          "target": "vid-02"
+        },
+        {
+          "id": "e-img-01-vid-03",
+          "source": "img-01",
+          "target": "vid-03"
+        },
+        {
+          "id": "e-img-04-vid-03",
+          "source": "img-04",
+          "target": "vid-03"
+        },
+        {
+          "id": "e-m-04-vid-03",
+          "source": "m-04",
+          "target": "vid-03"
+        },
+        {
+          "id": "e-img-01-vid-04",
+          "source": "img-01",
+          "target": "vid-04"
+        },
+        {
+          "id": "e-img-04-vid-04",
+          "source": "img-04",
+          "target": "vid-04"
+        },
+        {
+          "id": "e-m-04-vid-04",
+          "source": "m-04",
+          "target": "vid-04"
+        },
+        {
+          "id": "e-m-02-vid-05",
+          "source": "m-02",
+          "target": "vid-05"
+        },
+        {
+          "id": "e-m-03-vid-05",
+          "source": "m-03",
+          "target": "vid-05"
+        },
+        {
+          "id": "e-img-05-vid-05",
+          "source": "img-05",
+          "target": "vid-05"
+        },
+        {
+          "id": "e-img-01-vid-06",
+          "source": "img-01",
+          "target": "vid-06"
+        },
+        {
+          "id": "e-img-06-vid-06",
+          "source": "img-06",
+          "target": "vid-06"
+        },
+        {
+          "id": "e-m-03-vid-06",
+          "source": "m-03",
+          "target": "vid-06"
+        },
+        {
+          "id": "e-m-01-img-03",
+          "source": "m-01",
+          "target": "img-03"
+        },
+        {
+          "id": "e-m-04-img-04",
+          "source": "m-04",
+          "target": "img-04"
+        },
+        {
+          "id": "e-m-03-img-06",
+          "source": "m-03",
+          "target": "img-06"
+        },
+        {
+          "id": "e-vid-01-f01",
+          "source": "vid-01",
+          "target": "f01"
+        },
+        {
+          "id": "e-vid-02-f01",
+          "source": "vid-02",
+          "target": "f01"
+        },
+        {
+          "id": "e-vid-03-f01",
+          "source": "vid-03",
+          "target": "f01"
+        },
+        {
+          "id": "e-vid-04-f01",
+          "source": "vid-04",
+          "target": "f01"
+        },
+        {
+          "id": "e-vid-05-f01",
+          "source": "vid-05",
+          "target": "f01"
+        },
+        {
+          "id": "e-vid-06-f01",
+          "source": "vid-06",
+          "target": "f01"
+        },
+        {
+          "id": "e-spk-01-f01",
+          "source": "spk-01",
+          "target": "f01"
+        },
+        {
+          "id": "e-spk-02-f01",
+          "source": "spk-02",
+          "target": "f01"
+        },
+        {
+          "id": "e-spk-03-f01",
+          "source": "spk-03",
+          "target": "f01"
+        },
+        {
+          "id": "e-spk-04-f01",
+          "source": "spk-04",
+          "target": "f01"
+        },
+        {
+          "id": "e-mus-01-f01",
+          "source": "mus-01",
+          "target": "f01"
+        },
+        {
+          "id": "e-m-05-f01",
+          "source": "m-05",
+          "target": "f01"
+        }
+      ]
+    }
+  }
+}
