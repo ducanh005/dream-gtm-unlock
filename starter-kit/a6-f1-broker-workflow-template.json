@@ -1,51 +1,212 @@
 {
-  "template_name": "Quy trình chuẩn 35mm — Vinhomes Global Gate × Đại lý F1",
-  "goal": "Trụ sở tạo bộ cảnh gốc 1 lần, 25–86 đại lý F1 nhân bản thẻ căn & video 0 credit phần thay số",
-  "steps": [
-    {
-      "step": 1,
-      "name": "Nạp tài sản gốc chính thức",
-      "location": "Tùy chỉnh → Tài sản thương hiệu",
-      "inputs": [
-        "Ảnh chụp thực tế công trình/hồ",
-        "Phối cảnh sạch không chữ",
-        "Logo dự án PNG trắng trong suốt",
-        "Logo đại lý F1 PNG trong suốt"
-      ]
-    },
-    {
-      "step": 2,
-      "name": "Chuyển phối cảnh sang ảnh chụp đời thật 9:16",
-      "model": "Seedream 5.5",
-      "measured_credit_demo": 532,
-      "ratio": "9:16",
-      "rule": "Khung dọc ngay từ đầu, không chữ, không số, không logo, chừa thoáng trời trên & đường dưới"
-    },
-    {
-      "step": 3,
-      "name": "Quay 2 cảnh dọc 9:16 (Tổng thể + Cận phân khu)",
-      "model": "Seedance 2.6 Flash",
-      "measured_credit_demo": 8801,
-      "notes": "5.132 credit (cảnh Triển lãm & hồ 32 ha, 8s) + 3.669 credit (cảnh Cát Tường 35mm, 7s)"
-    },
-    {
-      "step": 4,
-      "name": "Tạo giọng đọc Việt & nhạc không lời",
-      "voice_model": "Gemini 3.8 Flash TTS (Sulafat)",
-      "music_model": "Lyria 4",
-      "measured_credit_demo": 375,
-      "notes": "184 credit giọng đọc 17,6s + 191 credit nhạc 30,5s không lời"
-    },
-    {
-      "step": 5,
-      "name": "Ghép logo thật, bảng chính sách & nhân bản 25–86 đại lý F1",
-      "dream_credits_per_clone": 0,
-      "measured_speed": "3 thẻ căn trong 259,1 ms · 1 video 21,5s trong 2,82s",
-      "checks": [
-        "Chặn từ cấm pháp lý trước khi xuất",
-        "Không đè vùng nút TikTok 15% trên / 26% dưới / 16% phải",
-        "Kèm dòng lưu ý pháp lý CĐT"
+  "kind": "pam.workflow",
+  "version": 1,
+  "workflow": {
+    "name": "Vinhomes Global Gate — F1 Broker 35mm Master Pack",
+    "description": "Quy trình chuẩn 35mm tạo 1 bộ ảnh & video gốc không chữ từ ảnh chụp thật của CĐT để trụ sở phát xuống 25–86 đại lý F1 nhân bản thẻ căn và video Zalo/TikTok với 0 credit phần thay số.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "n_ref_expo",
+          "type": "media",
+          "label": "Real Grand Expo Front",
+          "position": {
+            "x": 80,
+            "y": 80
+          },
+          "config": {
+            "sources": [
+              "upload:brands/vinhomes-global-gate/real_grand_expo_front.jpg"
+            ]
+          }
+        },
+        {
+          "id": "n_ref_lake",
+          "type": "media",
+          "label": "Real 32ha Lake Peninsula",
+          "position": {
+            "x": 80,
+            "y": 240
+          },
+          "config": {
+            "sources": [
+              "upload:brands/vinhomes-global-gate/real_lake_wonderland.jpg"
+            ]
+          }
+        },
+        {
+          "id": "n_ref_cattuong",
+          "type": "media",
+          "label": "Official Cat Tuong Facade",
+          "position": {
+            "x": 80,
+            "y": 420
+          },
+          "config": {
+            "sources": [
+              "upload:brands/vinhomes-global-gate/ref_cattuong_facade.jpg"
+            ]
+          }
+        },
+        {
+          "id": "n_plate_35mm",
+          "type": "image",
+          "label": "Cat Tuong 35mm Plate 9x16",
+          "position": {
+            "x": 400,
+            "y": 420
+          },
+          "config": {
+            "model": "openrouter/bytedance-seed/seedream-5-5",
+            "aspectRatio": "9:16",
+            "refs": [
+              {
+                "ref": "step:n_ref_cattuong",
+                "caption": "Image 1: Official Cat Tuong Indochine townhouse facade reference, preserve exact cream stucco, moss-green window frames, dark timber balconies, and brown roof eaves."
+              }
+            ],
+            "prompt": "Image 1: Official Cat Tuong Indochine townhouse facade reference. Create one vertical 9:16 photorealistic 35mm live-action film frame shot on 35mm f/4 during warm golden-hour sunset (3200K). Preserve exact architectural details from Image 1: cream stucco walls with natural plaster texture, deep moss-green window frames, dark timber balcony railings, brown tiled eaves, warm interior window glow, round manicured trees, and clean asphalt road. Keep open sky across the top 18 percent and calm dark asphalt across the bottom 25 percent so co-branded F1 agency overlays fit cleanly in post. ZERO synthetic text, zero numbers, zero logos, zero watermarks."
+          }
+        },
+        {
+          "id": "n_vid_landmarks",
+          "type": "video",
+          "label": "Aerial Landmarks 8s",
+          "position": {
+            "x": 720,
+            "y": 140
+          },
+          "config": {
+            "model": "openrouter/bytedance/seedance-2.6-flash",
+            "aspectRatio": "9:16",
+            "durationSeconds": 8,
+            "generateAudio": true,
+            "count": 1,
+            "refs": [
+              {
+                "ref": "step:n_ref_expo",
+                "caption": "Image 1: Real site photograph of Vietnam Exposition Center white domed pavilion and green front plaza."
+              },
+              {
+                "ref": "step:n_ref_lake",
+                "caption": "Image 2: Real aerial photograph of 32 ha central lake and curved park peninsula."
+              }
+            ],
+            "prompt": "Image 1: Real site photograph of Vietnam Exposition Center white domed pavilion and front green plaza at Vinhomes Global Gate, reference for real-world geometry and layout only. Image 2: Real aerial photograph of the 32 ha central lake and lakeside park peninsula at Vinhomes Global Gate, reference for real-world geography and layout only.\nUse the sheets and plates for identity, real-world geometry and layout only; never copy their panels or grey background.\nEstablish real architectural scale and serene waterfront connectivity for Vinhomes Global Gate across two smooth aerial shots.\nFORMAT: photorealistic 35mm live-action cinematic video, 8 seconds, 9:16. Duration: 8s. Pacing: poised, steady luxury real-estate cadence. Cinematic level: theatrical. Prompt type: multishot. Exactly 2 shots, hard cut between them, no other cuts.\nTIME OF DAY: clear early morning golden sunrise, warm directional 4200K sunlight casting soft long shadows across plaza stone and calm water (no overcast haze, no neon night lights).\nOPENING: vertical 35mm aerial frame opening above the landscaped green plaza approaching the white domed pavilion from Image 1, gliding smoothly forward within the first second.\nFINAL HOLD: the action finishes about half a second before the end, holding on the calm reflective 32 ha lakefront peninsula from Image 2 with gentle ripples across the water surface.\n\nLOOK (identical in every clip of this film):\n- Aesthetic: photorealistic 35mm cinematic live-action film frame — organic 35mm film grain, subtle optical halation around bright highlights, natural skin pores and fine facial micro-textures, authentic woven fabric wrinkles and worn everyday surfaces, physically accurate practical and natural light falloff, restrained theatrical color grading with natural shadow detail, cinematic depth of field (NO cartoon, NO stylized 3D animation, NO 2D ink contours, NO comic halftone screens, NO glossy CGI plastic skin, NO artificial AI HDR sheen, NO synthetic text or numbers).\n- Palette: warm golden sunrise and sunset daylight (3200K–4600K) paired with cream stucco, deep moss-green window frames, dark timber balconies, calm reflective lake water, and natural foliage greens; architectural and street surface colors never drift.\n- Light: strictly one primary natural directional sun source per scene with clean soft shadows and realistic glass reflections (no artificial neon washes, no harsh studio strobes).\n- Lens and depth: 35mm f/4 for wide architectural and aerial frames (straight rectilinear lines, no barrel or fisheye warp), 35mm f/2.8 for smooth street gimbal glides with crisp architectural detail.\n- Camera: smooth grounded gimbal and aerial fly-in motion calibrated for confident luxury real-estate presentation; one primary physical camera move per shot; real-time natural speed; motion begins smoothly within the first second.\n- Fixed layouts: clean sky space across the upper 18 percent and calm road or open water across the lower 24 percent reserved for co-branded agency overlays composited in post.\n\nCHARACTERS (same words every clip):\n- Background residents only: 1–2 distant adult Vietnamese pedestrians in restrained casual everyday attire strolling calmly along the sidewalk in natural stride, facing slightly away from camera, never looking at lens or gesturing awkwardly.\n\nTIMELINE:\n0-4s · SHOT 1 · CAMERA: high wide aerial establishing frame, calm assured register, 35mm at f/4, one slow forward aerial glide advancing roughly 120cm perceived height stability over 4s toward the white domed pavilion from Image 1 · ACTION: soft morning light moves across clean lawns and wet plaza stone with slight palm sway · ENDS ON: balanced frame holding the white dome across mid-frame with open morning sky above.\n4-8s · SHOT 2 · CAMERA: wide aerial waterfront angle, calm poised register, 35mm at f/4, one smooth gentle lateral-forward drift over 4s across the 32 ha lake and curved park peninsula from Image 2 · ACTION: subtle sunlit ripples shimmer on lake water with gentle tree movement along the promenade · ENDS ON: settled frame held 0.5s before end showing clean sky upper third and calm water lower third.\n\nSOUND: quiet outdoor morning breeze, soft distant air tone, gentle faint water lapping ambience along the lakeside promenade. Completely silent human actors on screen (no spoken words, no lip movement, no subtitles — voiceover and off-camera dialogue are mixed separately in post).\n\nPOSITIVE LOCKS: Five natural fingers per hand, accurate realistic human hand anatomy, natural relaxed joints and believable solid grip on props; zero extra fingers, zero fused fingers, zero twisted wrists. Preserve exact 1:1 silhouette, proportions, window lines, and paint color of real-world vehicles/architecture from Image references while keeping license plates, badges, displays, and signage blank or naturally defocused. Use the sheets and plates for identity, design and layout only; never copy their panels or grey background. ZERO synthetic text, zero numbers, zero logos, zero watermarks, zero subtitles, zero UI graphics on screens, phones, paper, walls, or vehicles. Zero cartoon, zero stylized 3D rendering, zero clones.\n\nNO MUSIC LOCK: No BGM, no music of any kind (no score, instrumental, background track, or ambient pad); natural ambience and physical sound effects only."
+          }
+        },
+        {
+          "id": "n_vid_cattuong",
+          "type": "video",
+          "label": "Cat Tuong Street Glide 7s",
+          "position": {
+            "x": 720,
+            "y": 420
+          },
+          "config": {
+            "model": "openrouter/bytedance/seedance-2.6-flash",
+            "aspectRatio": "9:16",
+            "durationSeconds": 7,
+            "generateAudio": true,
+            "count": 1,
+            "refs": [
+              {
+                "ref": "step:n_plate_35mm",
+                "caption": "Image 1: Vertical 9:16 photorealistic 35mm Cat Tuong townhouse plate created from official facade reference."
+              }
+            ],
+            "prompt": "Image 1: Vertical 9:16 photorealistic 35mm facade plate of Cat Tuong Indochine townhouses at Vinhomes Global Gate, cream stucco walls, deep moss-green window frames, dark timber balconies, brown tile eaves, warm interior window glow, clean sky above and calm asphalt road below.\nUse the sheets and plates for identity, real-world geometry and layout only; never copy their panels or grey background.\nShowcase warm lived-in evening atmosphere along the authentic Cat Tuong townhouse row with natural street life and smooth camera movement.\nFORMAT: photorealistic 35mm live-action cinematic video, 7 seconds, 9:16. Duration: 7s. Pacing: serene, grounded golden-hour stroll. Cinematic level: theatrical. Prompt type: multishot. Exactly 2 shots, hard cut between them, no other cuts.\nTIME OF DAY: warm late-afternoon sunset golden hour, directional 3200K low sun brushing across cream stucco facades and window glass (no cold blue wash, no harsh midday glare).\nOPENING: vertical 35mm eye-level street frame starting directly on the Cat Tuong townhouse facade from Image 1, gliding smoothly forward along the sidewalk curb within the first second.\nFINAL HOLD: the action finishes about half a second before the end, holding on the warm sunlit street corridor with gentle leaf movement and soft golden interior light behind moss-green frames.\n\nLOOK (identical in every clip of this film):\n- Aesthetic: photorealistic 35mm cinematic live-action film frame — organic 35mm film grain, subtle optical halation around bright highlights, natural skin pores and fine facial micro-textures, authentic woven fabric wrinkles and worn everyday surfaces, physically accurate practical and natural light falloff, restrained theatrical color grading with natural shadow detail, cinematic depth of field (NO cartoon, NO stylized 3D animation, NO 2D ink contours, NO comic halftone screens, NO glossy CGI plastic skin, NO artificial AI HDR sheen, NO synthetic text or numbers).\n- Palette: warm golden sunrise and sunset daylight (3200K–4600K) paired with cream stucco, deep moss-green window frames, dark timber balconies, calm reflective lake water, and natural foliage greens; architectural and street surface colors never drift.\n- Light: strictly one primary natural directional sun source per scene with clean soft shadows and realistic glass reflections (no artificial neon washes, no harsh studio strobes).\n- Lens and depth: 35mm f/4 for wide architectural and aerial frames (straight rectilinear lines, no barrel or fisheye warp), 35mm f/2.8 for smooth street gimbal glides with crisp architectural detail.\n- Camera: smooth grounded gimbal and aerial fly-in motion calibrated for confident luxury real-estate presentation; one primary physical camera move per shot; real-time natural speed; motion begins smoothly within the first second.\n- Fixed layouts: clean sky space across the upper 18 percent and calm road or open water across the lower 24 percent reserved for co-branded agency overlays composited in post.\n\nCHARACTERS (same words every clip):\n- Background residents only: 1–2 distant adult Vietnamese pedestrians in restrained casual everyday attire strolling calmly along the sidewalk in natural stride, facing slightly away from camera, never looking at lens or gesturing awkwardly.\n\nTIMELINE:\n0-3.5s · SHOT 1 · CAMERA: vertical street establishing angle, warm inviting register, 35mm at f/2.8, one smooth forward gimbal glide moving roughly 80cm over 3.5s along the asphalt edge facing the townhouses from Image 1 · ACTION: gentle breeze stirs round street trees with fairy lights while 1–2 distant residents stroll naturally along the sidewalk · ENDS ON: balanced angled row of townhouses keeping open sky above and dark asphalt below.\n3.5-7s · SHOT 2 · CAMERA: closer architectural medium-wide street angle, poised luxury register, 35mm at f/2.8, one slow steady side-glide shifting roughly 60cm over 3.5s past ground-floor glass storefronts and dark timber balconies from Image 1 · ACTION: warm tungsten interior light glows calmly behind clean window panes and foliage sways gently · ENDS ON: settled architectural frame held 0.5s before end with zero distorted windows or stray signs.\n\nSOUND: calm late-afternoon street ambience, soft breeze moving through tree leaves, distant soft footsteps on stone pavement. Completely silent human actors on screen (no spoken words, no lip movement, no subtitles — voiceover and off-camera dialogue are mixed separately in post).\n\nPOSITIVE LOCKS: Five natural fingers per hand, accurate realistic human hand anatomy, natural relaxed joints and believable solid grip on props; zero extra fingers, zero fused fingers, zero twisted wrists. Preserve exact 1:1 silhouette, proportions, window lines, and paint color of real-world vehicles/architecture from Image references while keeping license plates, badges, displays, and signage blank or naturally defocused. Use the sheets and plates for identity, design and layout only; never copy their panels or grey background. ZERO synthetic text, zero numbers, zero logos, zero watermarks, zero subtitles, zero UI graphics on screens, phones, paper, walls, or vehicles. Zero cartoon, zero stylized 3D rendering, zero clones.\n\nNO MUSIC LOCK: No BGM, no music of any kind (no score, instrumental, background track, or ambient pad); natural ambience and physical sound effects only."
+          }
+        },
+        {
+          "id": "n_vo_vi",
+          "type": "speech",
+          "label": "Vietnamese Voiceover 17s",
+          "position": {
+            "x": 720,
+            "y": 660
+          },
+          "config": {
+            "model": "google/gemini-3.8-flash-tts",
+            "voice": "Sulafat",
+            "instructions": "Warm, poised Northern Vietnamese real-estate narration pace, clear diction, calm confident delivery, target 17 seconds.",
+            "prompt": "Vinhomes Global Gate Đông Anh — tâm điểm kết nối bên Trung tâm Triển lãm Quốc gia và hồ điều hòa 32 héc-ta. Dãy nhà phố liền kề Cát Tường kiến trúc Đông Dương, hỗ trợ vay tới 70 phần trăm lãi suất 0 phần trăm hoặc chiết khấu thanh toán sớm lên tới 10 phần trăm. Liên hệ ngay chuyên viên đại lý F1 để nhận bảng dòng tiền chi tiết từng căn."
+          }
+        },
+        {
+          "id": "n_music_lyria",
+          "type": "music",
+          "label": "Sunrise Piano Strings",
+          "position": {
+            "x": 720,
+            "y": 820
+          },
+          "config": {
+            "model": "google/lyria-4",
+            "refs": [],
+            "prompt": "Instrumental luxury real-estate background score, 30 seconds total, strictly NO vocals, NO singing, NO lyrics, NO speech. Warm soft felt piano opening into gentle restrained strings with open midrange space for Vietnamese voiceover, tapering smoothly to silence at 28–30 seconds."
+          }
+        },
+        {
+          "id": "n_master_f1",
+          "type": "agent",
+          "label": "Assemble F1 Master Pack",
+          "position": {
+            "x": 1060,
+            "y": 420
+          },
+          "config": {
+            "prompt": "Combine @[Aerial Landmarks 8s](step:n_vid_landmarks), @[Cat Tuong Street Glide 7s](step:n_vid_cattuong), @[Vietnamese Voiceover 17s](step:n_vo_vi), @[Sunrise Piano Strings](step:n_music_lyria), and @[Cat Tuong 35mm Plate 9x16](step:n_plate_35mm) using Python Pillow and FFmpeg with zero extra video credits. Export 2 co-branded 9:16 21.5s MP4 sales reels (keeping all logos, policy text, and phone numbers clear of top 15%, bottom 26%, and right 16% TikTok button zones; ducking music softly under voiceover) plus 3 co-branded 3:4 Zalo unit cards with crisp code-drawn policy tables and mandatory legal footer. Block export if copy contains prohibited ROI guarantees or unconditional discount promises."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "n_ref_cattuong",
+          "target": "n_plate_35mm"
+        },
+        {
+          "id": "e2",
+          "source": "n_ref_expo",
+          "target": "n_vid_landmarks"
+        },
+        {
+          "id": "e3",
+          "source": "n_ref_lake",
+          "target": "n_vid_landmarks"
+        },
+        {
+          "id": "e4",
+          "source": "n_plate_35mm",
+          "target": "n_vid_cattuong"
+        },
+        {
+          "id": "e5",
+          "source": "n_vid_landmarks",
+          "target": "n_master_f1"
+        },
+        {
+          "id": "e6",
+          "source": "n_vid_cattuong",
+          "target": "n_master_f1"
+        },
+        {
+          "id": "e7",
+          "source": "n_vo_vi",
+          "target": "n_master_f1"
+        },
+        {
+          "id": "e8",
+          "source": "n_music_lyria",
+          "target": "n_master_f1"
+        },
+        {
+          "id": "e9",
+          "source": "n_plate_35mm",
+          "target": "n_master_f1"
+        }
       ]
     }
-  ]
+  }
 }
