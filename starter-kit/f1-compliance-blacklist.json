@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "brand": "Vinhomes Global Gate — Mạng lưới Đại lý F1",
+  "forbidden_phrases": [
+    "cam kết sinh lời",
+    "cam kết lợi nhuận",
+    "sinh lời 20%",
+    "lãi chắc chắn",
+    "lợi nhuận đảm bảo",
+    "chiết khấu 30% không điều kiện",
+    "không điều kiện",
+    "chắc chắn tăng giá",
+    "mua là thắng"
+  ],
+  "safe_rewrites": {
+    "cam kết sinh lời": "Tiềm năng khai thác kinh doanh & cho thuê (áp dụng theo thực tế thị trường)",
+    "chiết khấu 30% không điều kiện": "Chính sách thanh toán sớm chiết khấu lên tới 8%–10% (theo thông báo CĐT)"
+  },
+  "mandatory_disclaimers": {
+    "ai_media_note": "(*) Hình ảnh tái dựng minh họa từ ảnh thực tế & phối cảnh CĐT bằng AI.",
+    "legal_note": "Thông tin và chính sách bán hàng mang tính tham khảo tại thời điểm công bố, áp dụng theo thông báo chính thức của Chủ đầu tư."
+  }
+}

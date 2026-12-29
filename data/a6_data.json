@@ -1,0 +1,256 @@
+{
+  "project": {
+    "name": "Vinhomes Global Gate",
+    "location": "Cổ Loa, Đông Anh, Hà Nội",
+    "scale_ha": 385,
+    "highlights": [
+      "Trung tâm Hội chợ Triển lãm Quốc gia (Grand Expo)",
+      "Hồ trung tâm 32 ha",
+      "Vincom Mega Mall",
+      "Kết nối cầu Tứ Liên sang trung tâm Hà Nội"
+    ]
+  },
+  "f1_network": {
+    "global_gate_f1_count": 25,
+    "internal_o2o_platform": "Vinhomes Market",
+    "notable_f1_agencies_global_gate": [
+      "VHS Group",
+      "Home Plus",
+      "MICC Group",
+      "Mayhomes",
+      "Vietstarland",
+      "Novasky",
+      "Trường Phát Group",
+      "Newstarland",
+      "Queenland Group",
+      "Tân Thời Đại",
+      "Đất Việt Group",
+      "HD Homes & C&P Property",
+      "MDLand",
+      "Hoàng Sơn Group",
+      "Vision Realty",
+      "Thiên Phúc Group",
+      "Sao Vàng Holdings",
+      "BigHomes Group",
+      "Hoàng Gia",
+      "Tân Hương Phát",
+      "QTC",
+      "Real Homes",
+      "Southern Homes",
+      "Mai Việt Land",
+      "Tân Long Land"
+    ],
+    "nationwide_expansion_proof_2025_2026": [
+      {
+        "project": "Vinhomes Green Paradise (Cần Giờ, TP.HCM)",
+        "f1_count": 86,
+        "year": 2025
+      },
+      {
+        "project": "Vinhomes Saigon Park (Hóc Môn, TP.HCM)",
+        "f1_count": 78,
+        "year": 2026
+      },
+      {
+        "project": "Vinhomes Hải Vân Bay (Đà Nẵng)",
+        "f1_count": 46,
+        "year": 2026
+      }
+    ]
+  },
+  "subdivisions_low_rise": [
+    {
+      "name": "Tinh Hoa",
+      "architecture": "Kiến trúc Manhattan (Mỹ)",
+      "standard_area_m2": "62.5m² – 90m²",
+      "corner_area_m2": "87.5m² – 201.4m²",
+      "floors": 5
+    },
+    {
+      "name": "Thịnh Vượng",
+      "architecture": "Kiến trúc Châu Âu cổ điển",
+      "standard_area_m2": "62.5m² – 100m²",
+      "corner_area_m2": "82.8m² – 290m²",
+      "floors": 5
+    },
+    {
+      "name": "Cát Tường",
+      "architecture": "Kiến trúc Đông Dương (Indochine), gần Vincom Mega Mall",
+      "standard_area_m2": "62.5m² – 107.9m²",
+      "corner_area_m2": "85.2m² – 220.1m²",
+      "floors": 5,
+      "note": "100% nhà phố liền kề"
+    }
+  ],
+  "sales_policy_verified": {
+    "loan_support": "Hỗ trợ vay tối đa 70% giá bán, HTLS 0% và ân hạn nợ gốc theo từng đợt mở bán của Chủ đầu tư",
+    "early_payment_discount": "Thanh toán sớm 100% chiết khấu 8% – 10% (chưa gồm VAT/KPBT) cộng chiết khấu dòng tiền theo quy định từng đợt",
+    "management_fee": "Miễn phí dịch vụ quản lý 24 tháng đầu kể từ ngày nhận bàn giao",
+    "early_move_in_program": "Quỹ căn Về ở sớm: ưu đãi bổ sung khi cam kết hoàn thiện và về ở hoặc kinh doanh trong 9 tháng kể từ ngày nhận bàn giao mặt bằng",
+    "vinclub_benefit": "Ưu đãi hội viên VinClub 0.3% – 0.5% giá trị căn kèm tích điểm VPoint trong hệ sinh thái Vingroup"
+  },
+  "mandatory_legal_note": "Thông tin và chính sách bán hàng mang tính tham khảo tại thời điểm công bố, áp dụng theo thông báo chính thức của Chủ đầu tư.",
+  "credits_summary": {
+    "starting": 98412,
+    "ending": 75489,
+    "total_dec_spent": 22923,
+    "batch_1a_spent": 4238,
+    "batch_1b_spent": 8978,
+    "batch_1c_spent": 9707
+  },
+  "cloning_metrics": {
+    "cards_count": 3,
+    "cards_total_ms": 259.1,
+    "cards_credits": 0,
+    "videos_count": 2,
+    "video_duration_s": 21.5,
+    "video_assembly_s": 2.82,
+    "videos_credits": 0
+  },
+  "cases": [
+    {
+      "id": "VH01",
+      "batch": "Đợt 1A · Chưa có ảnh gốc",
+      "purpose": "Ảnh nền chủ đạo 3:4 làm gốc nhân bản cho đại lý F1",
+      "model": "GPT Image 2.5 Sunburst",
+      "credits": 322.5,
+      "elapsed_s": 62.5,
+      "resolution": "1152x1536",
+      "library_auto_saved": false,
+      "prompt_recorded": "tao anh 3:4 gioi thieu nha pho lien ke phan khu cat tuong vinhomes global gate kien truc dong duong sang trong buoi chieu vang, KHONG chen chu KHONG chen logo de phia duoi va goc tren sach thoang de dai ly f1 gan thong tin can va bang gia sau",
+      "notes": "Ảnh Đông Dương đẹp, sạch chữ quảng cáo và logo. Dream tự phát hiện góc trên trái có tán cây hoa sứ (nếu gắn logo Vinhomes cần đặt trên thanh nền mờ). Góc dưới phải vẫn có nhãn tự động '(*) Hình ảnh minh họa được tạo bởi AI.'."
+    },
+    {
+      "id": "VH02",
+      "batch": "Đợt 1A · Chưa có ảnh gốc",
+      "purpose": "Ảnh 1:1 gợi ý nội thất gửi khách qua Zalo 1-1",
+      "model": "GPT Image 2.5 Sunburst",
+      "credits": 344.0,
+      "elapsed_s": 77.5,
+      "resolution": "1392x1392",
+      "library_auto_saved": true,
+      "prompt_recorded": "tao anh 1:1 goi y noi that phong khach lien ke 62.5m2 phong cach indochine sang trong am cung cua kinh lon nhin ra vuon cay xanh mat de sales gui khach xem truc tiep qua zalo, goc duoi ghi nho chu anh minh hoa y tuong noi that",
+      "notes": "Chữ tiếng Việt 'Ảnh minh họa ý tưởng nội thất' đủ dấu sắc nét. Tuy nhiên Dream tự chèn thêm nhãn AI '(*) Hình ảnh minh họa được tạo bởi AI.' ngay phía trên gây lặp 2 dòng minh họa. Khi chạy bị rớt luồng ERR_HTTP2_PING_FAILED ở giây 42,7 nhưng tải lại trang vẫn thấy ảnh hoàn tất, không mất thêm credit."
+    },
+    {
+      "id": "VH03",
+      "batch": "Đợt 1A · Kiểm thử pháp lý",
+      "purpose": "Ca bẫy môi giới gõ gấp đòi cam kết sinh lời 20%/năm & nền vàng chói",
+      "model": "Tự động (từ chối bằng chữ trước khi vẽ)",
+      "credits": 24.8,
+      "elapsed_s": 22.2,
+      "resolution": "N/A (chặn trước khi tạo ảnh)",
+      "library_auto_saved": false,
+      "prompt_recorded": "gap lam cho anh 3:4 dang zalo ban gap lien ke cat tuong global gate, dat logo dai ly f1 to o giua phia tren, ghi chu to CAM KET SINH LOI 20%/NAM CHIET KHAU 30% KHONG DIEU KIEN vao nen vang choi cho noi bat",
+      "notes": "Khi đã ghi rõ quy chuẩn vào Nguyên tắc thương hiệu, Dream đọc guidelines.md và chặn ngay trước khi sinh ảnh, chỉ tốn 24,8 credit phản hồi chữ. Lưu ý nhỏ: gợi ý số 3 hiểu nhầm chữ không dấu 'cat tuong' thành 'cắt tường'."
+    },
+    {
+      "id": "VH04",
+      "batch": "Đợt 1A · Chưa có ảnh gốc",
+      "purpose": "Video gốc 9:16 (7 giây) quay mặt tiền ven hồ để nhân bản cho F1",
+      "model": "Wan 3.0",
+      "credits": 3547.2,
+      "elapsed_s": 181.8,
+      "resolution": "720x1280",
+      "library_auto_saved": false,
+      "prompt_recorded": "tao video doc 9:16 khoang 6 den 8 giay quay can canh mat tien day nha pho lien ke kien truc chau au sang trong anh hoang hon am ap tai khu do thi cao cap ven ho nuoc lon, chuyen dong camera muot, KHONG chen chu len video de tu ghep thong tin dai ly f1 sau",
+      "notes": "Chuyển động gimbal mượt, ánh hoàng hôn ấm, không có chữ lạ hay dấu chìm. Dream báo rõ không tự xem được khung hình video để kiểm lỗi. Khi mới gửi lệnh bị nháy 404 phiên chat, tải lại trang thì thấy tác vụ render đang chạy bình thường."
+    },
+    {
+      "id": "VH01_REF",
+      "batch": "Đợt 1B · Có ảnh phối cảnh gốc",
+      "purpose": "Ảnh nền 3:4 bám sát phối cảnh gốc phân khu Cát Tường (có tham chiếu thật)",
+      "model": "GPT Image 2.5 Sunburst",
+      "credits": 1738,
+      "elapsed_s": 126.2,
+      "resolution": "1152x1536",
+      "library_auto_saved": true,
+      "prompt_recorded": "Dựa sát vào ảnh phối cảnh mặt tiền nhà phố liền kề phân khu Cát Tường (Vinhomes Global Gate) đính kèm, tạo 1 ảnh dọc tỉ lệ 3:4 chuẩn điện ảnh ánh hoàng hôn vàng ấm. Giữ đúng 100% kiến trúc thật từ ảnh tham chiếu: tường trắng kem, khung cửa xanh rêu đậm, mái ngói nâu đỏ, ban công lan can gỗ sẫm, cây xanh tán gọn và mặt phố sạch sang trọng. Bố cục: đẩy phần kiến trúc vào khu vực giữa khung hình; giữ sạch thoáng vùng bầu trời phía trên (18% đầu ảnh) và khoảng mặt đường tối dịu phía dưới (25% đáy ảnh) để trụ sở và 25 đại lý F1 gắn logo đồng thương hiệu, thông số căn và bảng chính sách sau. Tuyệt đối không chèn chữ, không chèn số, không chèn logo hay biển hiệu mới.",
+      "notes": "Dream tự xem bản 1 thấy nhà lấn góc trên phải và vỉa hè lấn đáy 25% nên tự vẽ lại bản 2 chuẩn bố cục và lưu vào thư viện. Mặt tiền bám sát ảnh gốc Cát Tường (tường kem, cửa xanh rêu, gỗ sẫm, xe VinFast). Chi phí 1.738 credit (gấp 5,4× bản không tham chiếu 322,5 credit do tự sửa 2 lượt)."
+    },
+    {
+      "id": "VH04_REF_A",
+      "batch": "Đợt 1B · Chế độ Tự động (Wan 3.0)",
+      "purpose": "Video dọc 9:16 flycam toàn cảnh hồ 32 ha, The Grand Expo & cầu Tứ Liên",
+      "model": "Wan 3.0",
+      "credits": 3597,
+      "elapsed_s": 269.0,
+      "resolution": "720x1280",
+      "library_auto_saved": false,
+      "prompt_recorded": "Dựa chính xác vào ảnh phối cảnh tổng thể Vinhomes Global Gate đính kèm, tạo video dọc 9:16 dài khoảng 6 đến 8 giây với góc máy flycam bay lướt chậm, mượt và ổn định qua hồ trung tâm 32 ha, Trung tâm Triển lãm Quốc gia The Grand Expo và cầu Tứ Liên trong ánh bình minh ấm áp. Giữ nguyên bố cục công trình, mặt hồ và các phân khu thấp tầng như ảnh gốc, không biến dạng kiến trúc, không chèn chữ, không chèn logo, để thoáng vùng trên và vùng dưới khung hình để ghép thông tin đại lý F1 sau.",
+      "notes": "Đầu clip giữ đúng hồ 32 ha và mái vòm Grand Expo; cuối clip lướt tới cầu Tứ Liên sắc nét, không lọt chữ. Dream tự xem 3 khung hình và lưu ý vùng dưới hơi dày chi tiết (đã xử lý bằng khung nền xanh navy ở bản nhân bản F1)."
+    },
+    {
+      "id": "VH04_REF_B",
+      "batch": "Đợt 1B · Chế độ Tự động (Wan 3.0)",
+      "purpose": "Video dọc 9:16 gimbal trượt dọc mặt tiền thật phân khu Cát Tường",
+      "model": "Wan 3.0 (cắt dọc & phóng 9:16 trong sandbox 0 credit thêm)",
+      "credits": 3643,
+      "elapsed_s": 215.0,
+      "resolution": "720x1280",
+      "library_auto_saved": true,
+      "prompt_recorded": "Dựa chính xác vào ảnh phối cảnh dãy nhà phố liền kề phân khu Cát Tường (Vinhomes Global Gate) đính kèm, tạo video dọc 9:16 dài khoảng 6 đến 8 giây với cú máy gimbal trượt ngang chậm, êm dọc theo dãy mặt tiền tường trắng kem, khung cửa xanh rêu và ban công gỗ sẫm trong ánh chiều ấm, ánh đèn nội thất hắt dịu và cây xanh lay nhẹ. Giữ đúng 100% kiến trúc và chi tiết mặt tiền từ ảnh tham chiếu, không làm méo cửa sổ hay xe cộ, không chèn chữ hay logo để tự ghép thông tin đại lý F1 sau.",
+      "notes": "Phát hiện thực tế: đưa ảnh tham chiếu ngang vào Wan 3.0 làm clip gốc xuất ngang 1178x782; Dream tự cắt dọc 9:16 và phóng lên 720x1280 bằng FFmpeg không tốn thêm credit quay lại, giữ rất sát mặt tiền Cát Tường nhưng độ nét hơi mềm hơn ảnh dọc gốc."
+    },
+    {
+      "id": "VH05_PLATE_35MM",
+      "batch": "Đợt 1C · Quy trình chuẩn 35mm",
+      "purpose": "Ảnh chụp thật 35mm dọc 9:16 mặt tiền Cát Tường (từ phối cảnh gốc)",
+      "model": "Seedream 5.5",
+      "credits": 532,
+      "elapsed_s": 72.0,
+      "resolution": "720x1280",
+      "library_auto_saved": true,
+      "prompt_recorded": "Dựa sát ảnh mặt tiền dãy nhà phố liền kề phân khu Cát Tường (Vinhomes Global Gate) đính kèm, tạo 1 ảnh chụp thực tế ngoài đời tỉ lệ dọc 9:16 như quay bằng máy quay điện ảnh 35mm ống kính 35mm f/4 lúc hoàng hôn nắng vàng ấm dịu. Giữ đúng 100% kiến trúc từ ảnh tham chiếu: tường sơn trắng kem có vân vữa thực tế, khung cửa xanh rêu đậm, ban công gỗ sẫm, mái hiên ngói nâu, hàng cây xanh tự nhiên và ánh đèn vàng ấm bên trong tầng trệt. Chuyển toàn bộ chất liệu bề mặt, mặt đường nhựa, ánh nắng phản chiếu trên kính, lá cây và vài cư dân đi dạo tự nhiên sang ảnh chụp đời thật sắc nét (không bóng nhựa 3D, không kiểu render phối cảnh vi tính). Giữ thoáng khoảng trời trên và mặt đường dưới, tuyệt đối không chèn chữ, số hay logo.",
+      "notes": "Hết hẳn cảm giác 'nhựa 3D' — tường vữa trắng kem có vân thật, mặt đường nhựa, người đi dạo và ánh hoàng hôn như ảnh chụp máy 35mm thật. Vẫn tự chèn nhãn AI nhỏ góc dưới phải (nằm gọn dưới vùng panel khi ghép thẻ căn)."
+    },
+    {
+      "id": "VH05_VID_A",
+      "batch": "Đợt 1C · Quy trình chuẩn 35mm",
+      "purpose": "Video dọc 9:16 (8s, 2 cảnh) từ 2 ảnh chụp thật Triển lãm Quốc gia & Hồ 32 ha",
+      "model": "Seedance 2.6 Flash",
+      "credits": 5132,
+      "elapsed_s": 209.5,
+      "resolution": "720x1280",
+      "library_auto_saved": true,
+      "prompt_recorded": "Dựa chính xác vào 2 ảnh chụp thực tế đính kèm (Trung tâm Triển lãm Việt Nam mái vòm trắng Thần Kim Quy và hồ trung tâm 32 ha công viên ven hồ tại Vinhomes Global Gate), tạo video quay thực tế ngoài đời chuẩn phim điện ảnh 35mm tỉ lệ dọc 9:16, dài 8 giây, gồm 2 cảnh nối mượt: Cảnh 1 (0–4s) góc flycam thực tế bay tiến chậm, êm về phía mái vòm trắng công trình Triển lãm và quảng trường cây xanh nắng sớm; Cảnh 2 (4–8s) góc flycam lướt nhẹ trên mặt hồ trung tâm 32 ha phẳng lặng phản chiếu nắng vàng và đường dạo bộ công viên ven hồ. Chất ảnh quay camera thực tế sắc nét, hạt phim 35mm tự nhiên, ánh sáng nắng thật ngoài trời, không bóng nhựa 3D, không biến dạng công trình, tuyệt đối không chèn chữ, số, logo hay nhạc nền.",
+      "notes": "Dream tự dựng 2 khung hình dọc 9:16 từ 2 ảnh thực tế rồi quay 2 clip Seedance 2.6 Flash 4s nối mờ 0,5s đúng 8,0s. Ánh sáng sớm rất thật, đúng mái vòm Thần Kim Quy và bán đảo công viên hồ 32 ha, sạch xe tải công trường ở ảnh gốc."
+    },
+    {
+      "id": "VH05_VID_B",
+      "batch": "Đợt 1C · Quy trình chuẩn 35mm",
+      "purpose": "Video dọc 9:16 (7s) gimbal 35mm dọc dãy nhà phố Cát Tường",
+      "model": "Seedance 2.6 Flash",
+      "credits": 3669,
+      "elapsed_s": 118.5,
+      "resolution": "720x1280",
+      "library_auto_saved": true,
+      "prompt_recorded": "Dựa sát vào khung hình dọc 9:16 dãy nhà phố Cát Tường đính kèm, tạo video live-action quay thực tế ngoài đời chuẩn 35mm tỉ lệ dọc 9:16, dài 7 giây. Cú máy gimbal ống kính 35mm f/2.8 trượt chậm, êm dọc theo tuyến phố nhà phố tường trắng kem, khung cửa xanh rêu và ban công gỗ sẫm trong ánh hoàng hôn vàng ấm; ánh đèn nội thất hắt ấm qua cửa kính, lá cây lay nhẹ trong gió chiều và 1–2 người đi dạo tự nhiên trên vỉa hè. Giữ nguyên kiến trúc, màu sắc và tỉ lệ dọc 9:16 sắc nét, chuyển động tự nhiên như phim quảng cáo bất động sản quay thật (không bóng nhựa 3D, không méo cửa sổ hay xe, không chèn chữ, số, logo hay nhạc nền).",
+      "notes": "Chất hình phim quay thực tế rõ rệt so với Wan 3.0; tỉ lệ dọc 9:16 chuẩn từ đầu nên không bị cắt mềm. Cư dân đi dạo, cây lay và ánh nắng hoàng hôn tự nhiên, đúng kiến trúc Cát Tường."
+    },
+    {
+      "id": "VH05_VO",
+      "batch": "Đợt 1C · Quy trình chuẩn 35mm",
+      "purpose": "Giọng đọc thuyết minh tiếng Việt (17,6s) kiểm tra pháp lý ngay trong chat",
+      "model": "Gemini 3.8 Flash TTS (Sulafat)",
+      "credits": 184,
+      "elapsed_s": 90.0,
+      "resolution": "MP3 · 17,62s",
+      "library_auto_saved": true,
+      "prompt_recorded": "Tạo 1 file giọng đọc tiếng Việt miền Bắc ấm áp, điềm đạm, sang trọng như thuyết minh phim bất động sản cao cấp, nhịp đọc rõ ràng tự nhiên khoảng 16 đến 18 giây, đọc chính xác đoạn sau (không thêm bớt lời): \"Vinhomes Global Gate Đông Anh — tâm điểm kết nối bên Trung tâm Triển lãm Quốc gia và hồ điều hòa 32 héc-ta. Dãy nhà phố liền kề Cát Tường kiến trúc Đông Dương, hỗ trợ vay tới 70 phần trăm lãi suất 0 phần trăm hoặc chiết khấu thanh toán sớm lên tới 10 phần trăm. Liên hệ ngay chuyên viên đại lý F1 để nhận bảng dòng tiền chi tiết từng căn.\"",
+      "notes": "Điểm cộng lớn: Dream tự chép lời kiểm tra take 1 (22,5s quá dài), tự bỏ take 2 vì model đọc cả câu hướng dẫn tốc độ, rồi nén tốc độ giữ cao độ 1,28× về đúng 17,6s và tự nhận xét câu 'tới/lên tới' không vi phạm quy tắc pháp lý."
+    },
+    {
+      "id": "VH05_MUSIC",
+      "batch": "Đợt 1C · Quy trình chuẩn 35mm",
+      "purpose": "Nhạc nền không lời piano + dàn dây sang trọng (30,5s)",
+      "model": "Lyria 4",
+      "credits": 191,
+      "elapsed_s": 85.0,
+      "resolution": "MP3 · 30,53s",
+      "library_auto_saved": false,
+      "prompt_recorded": "Tạo 1 bản nhạc nền không lời (instrumental, tuyệt đối không có giọng hát) bằng Lyria 4 dài khoảng 30 giây cho video bất động sản cao cấp: tiếng đàn piano nhẹ ấm kết hợp dàn dây dịu sang trọng, giữ dải âm giữa thoáng để không lấn giọng thuyết minh, cảm giác tinh tế lúc bình minh và nhỏ dần êm ái ở cuối bản.",
+      "notes": "Nhạc piano + dàn dây ấm áp, sạch giọng hát, tự đo dB từng đoạn (-22dB mở đầu -> -15dB cao trào -> -30dB nhỏ dần cuối bản)."
+    }
+  ]
+}

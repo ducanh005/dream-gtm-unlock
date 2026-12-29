@@ -1,0 +1,51 @@
+{
+  "template_name": "Quy trình chuẩn 35mm — Vinhomes Global Gate × Đại lý F1",
+  "goal": "Trụ sở tạo bộ cảnh gốc 1 lần, 25–86 đại lý F1 nhân bản thẻ căn & video 0 credit phần thay số",
+  "steps": [
+    {
+      "step": 1,
+      "name": "Nạp tài sản gốc chính thức",
+      "location": "Tùy chỉnh → Tài sản thương hiệu",
+      "inputs": [
+        "Ảnh chụp thực tế công trình/hồ",
+        "Phối cảnh sạch không chữ",
+        "Logo dự án PNG trắng trong suốt",
+        "Logo đại lý F1 PNG trong suốt"
+      ]
+    },
+    {
+      "step": 2,
+      "name": "Chuyển phối cảnh sang ảnh chụp đời thật 9:16",
+      "model": "Seedream 5.5",
+      "measured_credit_demo": 532,
+      "ratio": "9:16",
+      "rule": "Khung dọc ngay từ đầu, không chữ, không số, không logo, chừa thoáng trời trên & đường dưới"
+    },
+    {
+      "step": 3,
+      "name": "Quay 2 cảnh dọc 9:16 (Tổng thể + Cận phân khu)",
+      "model": "Seedance 2.6 Flash",
+      "measured_credit_demo": 8801,
+      "notes": "5.132 credit (cảnh Triển lãm & hồ 32 ha, 8s) + 3.669 credit (cảnh Cát Tường 35mm, 7s)"
+    },
+    {
+      "step": 4,
+      "name": "Tạo giọng đọc Việt & nhạc không lời",
+      "voice_model": "Gemini 3.8 Flash TTS (Sulafat)",
+      "music_model": "Lyria 4",
+      "measured_credit_demo": 375,
+      "notes": "184 credit giọng đọc 17,6s + 191 credit nhạc 30,5s không lời"
+    },
+    {
+      "step": 5,
+      "name": "Ghép logo thật, bảng chính sách & nhân bản 25–86 đại lý F1",
+      "dream_credits_per_clone": 0,
+      "measured_speed": "3 thẻ căn trong 259,1 ms · 1 video 21,5s trong 2,82s",
+      "checks": [
+        "Chặn từ cấm pháp lý trước khi xuất",
+        "Không đè vùng nút TikTok 15% trên / 26% dưới / 16% phải",
+        "Kèm dòng lưu ý pháp lý CĐT"
+      ]
+    }
+  ]
+}

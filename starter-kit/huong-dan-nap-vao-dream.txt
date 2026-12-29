@@ -1,0 +1,16 @@
+HƯỚNG DẪN NẠP BỘ MẪU VÀO VITA DREAM (5 PHÚT CHO ADMIN TRỤ SỞ)
+
+1. Mở tổ chức Vinhomes trên Vita Dream → Tạo thương hiệu cho từng dự án (VD: Vinhomes Global Gate).
+2. Vào mục "Tùy chỉnh → Nguyên tắc thương hiệu → Nguyên tắc", dán toàn bộ nội dung file `vinhomes-global-gate-guidelines.md` rồi bấm Lưu.
+   (Mục này là nơi Dream tự đọc mỗi phiên để chặn câu rao sai pháp lý ngay trước khi vẽ.)
+3. Vào mục "Tùy chỉnh → Tài sản thương hiệu" (LƯU Ý: KHÔNG vào mục Thư viện vì Thư viện chỉ chứa ảnh AI đã tạo).
+   Bấm "Tải lên thiết kế → Tải lên tệp" để nạp ảnh chụp thật, phối cảnh sạch không chữ và logo dự án PNG nền trong suốt.
+4. Khi mở phiên tạo ảnh/video gốc cho đợt mở bán:
+   - Bấm nút "+" → "Thêm từ Tệp" → chọn ảnh gốc trong "Tài sản thương hiệu" (tránh bấm thẳng menu "@" dễ bị đóng).
+   - Chọn tay model ở góc dưới khung chat thay vì để "Tự động":
+     * Ảnh gốc 9:16: Seedream 5.5
+     * Video 9:16: Seedance 2.6 Flash
+     * Giọng đọc Việt: Gemini 3.8 Flash TTS
+     * Nhạc không lời: Lyria 4
+5. Lưu ý vận hành: Nếu màn hình báo rớt luồng (ERR_HTTP2_PING_FAILED) hoặc nháy 404 khi vừa mở phiên video, HÃY TẢI LẠI TRANG trước khi bấm chạy lại để tránh mất credit hai lần.
+6. Chỉ xuất ảnh/video gốc KHÔNG CHỮ một lần ở trụ sở; toàn bộ thông tin căn, bảng chính sách và logo từng đại lý F1 gắn ở lớp chữ code vẽ để tốn 0 credit mỗi khi đổi giỏ hàng.
