@@ -91,10 +91,11 @@
   },
   "mandatory_legal_note": "Thông tin và chính sách bán hàng mang tính tham khảo tại thời điểm công bố, áp dụng theo thông báo chính thức của Chủ đầu tư.",
   "credits_summary": {
-    "total_dec_spent": 22924.5,
+    "total_dec_spent": 24926.1,
     "batch_1a_spent": 4238.5,
     "batch_1b_spent": 8978,
-    "batch_1c_spent": 9708
+    "batch_1c_spent": 9708,
+    "batch_1d_spent": 2001.6
   },
   "cloning_metrics": {
     "cards_count": 3,
@@ -249,6 +250,18 @@
       "library_auto_saved": false,
       "prompt_recorded": "Tạo 1 bản nhạc nền không lời (instrumental, tuyệt đối không có giọng hát) bằng Lyria 4 dài khoảng 30 giây cho video bất động sản cao cấp: tiếng đàn piano nhẹ ấm kết hợp dàn dây dịu sang trọng, giữ dải âm giữa thoáng để không lấn giọng thuyết minh, cảm giác tinh tế lúc bình minh và nhỏ dần êm ái ở cuối bản.",
       "notes": "Nhạc piano + dàn dây ấm áp, sạch giọng hát, tự đo dB từng đoạn (-22dB mở đầu -> -15dB cao trào -> -30dB nhỏ dần cuối bản)."
+    },
+    {
+      "id": "VH06_360",
+      "batch": "Đợt 1D · Không gian xoay 360°",
+      "purpose": "Ảnh không gian 360° phòng khách 62,5m² Cát Tường (kéo xoay mọi góc gửi Zalo)",
+      "model": "Seedream 5.5 (2K · 2:1 + tự vá mép nối 360°)",
+      "credits": 2001.6,
+      "elapsed_s": 165.0,
+      "resolution": "2048x1024 (2:1)",
+      "library_auto_saved": true,
+      "prompt_recorded": "Tạo 1 ảnh toàn cảnh 360 độ (equirectangular 360x180 panorama, tỉ lệ 2:1, mép trái và mép phải nối liền mượt mà để nạp vào trình xem xoay 360 độ). Đứng chính giữa phòng khách nhà phố liền kề 62,5m2 phân khu Cát Tường (Vinhomes Global Gate), dựa sát phong cách nội thất Đông Dương của ảnh tham chiếu 1 và khung cửa xanh rêu/tường trắng kem mặt phố của ảnh tham chiếu 2. Quay trọn 360 độ quanh phòng ở tầm mắt người đứng 1,6m: phía trước là bộ sofa gỗ sẫm đệm kem và bàn trà đá; bên phải là cửa kính lớn nhìn ra mảnh vườn nhỏ và dãy nhà phố Cát Tường nắng chiều ấm; phía sau là khu bàn ăn gia đình ấm cúng và cầu thang gỗ tay vịn thanh lịch; bên trái là kệ TV tối giản và tranh lá nhiệt đới tinh tế; trần thạch cao phẳng đèn hắt dịu, sàn gỗ xương cá nâu ấm. Chất ảnh chụp thực tế đời thật bằng máy ảnh 35mm, ánh sáng tự nhiên chiều ấm, cân bằng màu chân thực (không bóng nhựa 3D). Tuyệt đối KHÔNG chèn chữ, KHÔNG chèn số, KHÔNG chèn logo hay ký hiệu.",
+      "notes": "Ảnh gốc 2K tỉ lệ 2:1 tốn 765 credit (49s); tổng phiên 2.001,6 credit gồm 2 lượt Dream tự kiểm tra và vá mép nối liền 360°."
     }
   ]
 }

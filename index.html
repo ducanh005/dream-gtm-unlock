@@ -48,7 +48,7 @@
         <h1>Mở khóa giá trị chưa khai thác của Vita Dream tại mạng lưới bán hàng &amp; đại lý F1 Vinhomes</h1>
         <p class="lead">
           Hồ sơ cầm đi họp sáng thứ Năm với khối Kinh doanh &amp; Đại lý Vinhomes: bám sát <strong>25 đại lý F1</strong> tại Global Gate,
-          <strong>12 bài chạy thật</strong> trên Vita Dream, xưởng thẻ căn <strong>0 credit</strong> và lộ trình mở rộng <strong>46–86 đại lý F1</strong>.
+          <strong>13 bài chạy thật</strong> trên Vita Dream (gồm <strong>ảnh phòng khách xoay 360°</strong>), xưởng thẻ căn <strong>0 credit</strong> và lộ trình mở rộng <strong>46–86 đại lý F1</strong>.
         </p>
 
         <div class="kpi-grid">
@@ -57,8 +57,8 @@
             <div class="kpi-label">Đại lý F1 Global Gate · mở rộng ra đại dự án mới</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-value">12 <span class="kpi-sub">/ 22.924,5 cr</span></div>
-            <div class="kpi-label">Bài chạy thật đã đo trên thương hiệu thử nghiệm</div>
+            <div class="kpi-value">13 <span class="kpi-sub">/ 24.926,1 cr</span></div>
+            <div class="kpi-label">Bài chạy thật (gồm ảnh 360°) trên thương hiệu thử nghiệm</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-value">24,8 <span class="kpi-sub">cr</span></div>
@@ -274,10 +274,10 @@
                 <td>Trụ sở quay 1 lần bằng <code>Seedance 2.6 Flash</code> + giọng Việt + nhạc <code>Lyria 4</code>; nhân bản F1 tốn <code>0 credit</code>.</td>
               </tr>
               <tr>
-                <td><strong>Ảnh gợi ý hoàn thiện nội thất 1-1</strong> theo gu khách mua</td>
-                <td>Trung bình — khi khách chuẩn bị xem nhà</td>
+                <td><strong>Ảnh gợi ý nội thất 1-1 &amp; không gian xoay 360°</strong> theo gu khách mua</td>
+                <td>Trung bình — gửi khách bận hoặc ở xa qua Zalo</td>
                 <td><span class="prio-tag mid">Ưu tiên 3 · Tháng 2</span></td>
-                <td>Giúp tăng tỷ lệ hẹn xem nhà; cần <code>344 cr</code>/ảnh (<code>VH02</code>), hợp gói mở rộng trả theo sàn F1.</td>
+                <td>Giúp tăng tỷ lệ hẹn xem nhà; ảnh tĩnh <code>344 cr</code> (<code>VH02</code>), bản 360° 2K gốc <code>765 cr</code> — hợp gói mở rộng cho từng sàn F1.</td>
               </tr>
               <tr>
                 <td>Clip cập nhật tiến độ công trường từ ảnh thực địa</td>
@@ -378,7 +378,7 @@
           <span class="section-num">03</span>
           <div>
             <h2>Bằng chứng chạy thật trên Vita Dream (đối chiếu 3 cấp độ)</h2>
-            <p class="section-desc">Chạy trên thương hiệu thử nghiệm <strong>Vinhomes Global Gate Demo</strong> · tổng chi thực nghiệm <strong>22.924,5 credit</strong> (Đợt 1A: 4.238,5 · Đợt 1B: 8.978 · Đợt 1C: 9.708). Bấm vào bất kỳ ảnh nào để phóng to.</p>
+            <p class="section-desc">Chạy trên thương hiệu thử nghiệm <strong>Vinhomes Global Gate Demo</strong> · tổng chi thực nghiệm <strong>24.926,1 credit</strong> (Đợt 1A: 4.238,5 · Đợt 1B: 8.978 · Đợt 1C: 9.708 · Đợt 1D ảnh 360°: 2.001,6). Bấm vào bất kỳ ảnh nào để phóng to.</p>
           </div>
         </div>
 
@@ -448,6 +448,35 @@
           </figure>
         </div>
 
+        <div class="pano-card">
+          <div class="pano-head">
+            <div>
+              <div class="pano-title">Trải nghiệm không gian phòng khách 62,5m² Cát Tường xoay 360° (gửi khách ở xa qua Zalo)</div>
+              <div class="pano-sub">Giữ chuột hoặc vuốt màn hình để xoay trái/phải, ngẩng lên trần hoặc cúi xuống sàn · cuộn để phóng to.</div>
+            </div>
+            <span class="prio-tag mid">Mở rộng · <code>VH06_360</code></span>
+          </div>
+          <div class="pano-stage" id="a6-pano-stage">
+            <canvas id="a6-pano-canvas" aria-label="Xem xoay 360 độ phòng khách Cát Tường"></canvas>
+            <span class="pano-badge-hint">Kéo để xoay 360°</span>
+            <span class="pano-scene-badge">Phòng khách Cát Tường · 62,5m²</span>
+            <div class="pano-loading" id="a6-pano-loading">Đang tải không gian 360°...</div>
+          </div>
+          <div class="pano-toolbar">
+            <div class="pano-group">
+              <button type="button" class="pano-btn active" id="a6-pano-auto">Tự xoay: Bật</button>
+              <button type="button" class="pano-btn" id="a6-pano-reset">Đặt lại góc</button>
+            </div>
+            <div class="pano-group">
+              <button type="button" class="pano-btn" id="a6-pano-fs">Toàn màn hình</button>
+              <button type="button" class="pano-btn" id="a6-pano-flat">Xem ảnh trải phẳng</button>
+            </div>
+          </div>
+          <div class="pano-cap">
+            Tạo thật từ <code>VH02</code> &amp; mặt tiền Cát Tường bằng <strong><code>Seedream 5.5</code> (2K · 2:1 · 2048×1024)</strong>: ảnh gốc tốn <strong>765 credit</strong> (49 giây); tổng phiên <strong>2.001,6 credit</strong> gồm 2 lượt Dream tự kiểm và vá mép nối liền 360°. Không dính chữ rác, giữ đúng cửa xanh rêu và dãy phố Cát Tường bên ngoài.
+          </div>
+        </div>
+
         <div class="card-trio">
           <figure class="media-card">
             <img src="assets/a6/clone_35mm_vinhomes_market.jpg" alt="Thẻ căn CT-12.08 Vinhomes Market" class="zoomable" loading="lazy" />
@@ -466,8 +495,8 @@
 
         <details class="deep-drawer">
           <summary>
-            Mở xem bảng nhật ký đo thật toàn bộ 12 bài chạy trên Dream (22.924,5 credit)
-            <span class="drawer-sub">Đợt 1A (4.238,5 cr) · Đợt 1B (8.978 cr) · Đợt 1C (9.708 cr) — đầy đủ mã bài, model, credit, thời gian và kích thước đầu ra.</span>
+            Mở xem bảng nhật ký đo thật toàn bộ 13 bài chạy trên Dream (24.926,1 credit)
+            <span class="drawer-sub">Đợt 1A (4.238,5 cr) · Đợt 1B (8.978 cr) · Đợt 1C (9.708 cr) · Đợt 1D ảnh 360° (2.001,6 cr) — đầy đủ mã bài, công cụ AI, credit, thời gian và đầu ra.</span>
           </summary>
           <div class="drawer-body">
             <div class="table-wrap">
@@ -489,7 +518,7 @@
         </details>
 
         <details class="prompt-drawer">
-          <summary>Mở xem nguyên văn toàn bộ "Prompt đã ghi" của 12 bài chạy trên Dream</summary>
+          <summary>Mở xem nguyên văn toàn bộ "Prompt đã ghi" của 13 bài chạy trên Dream</summary>
           <div id="prompts-list" class="prompts-list"></div>
         </details>
       </section>
@@ -993,6 +1022,7 @@ Em tóm tắt 3 đầu việc đã thống nhất cho giai đoạn chạy thử 
           <button class="b8-subtab-btn" role="tab" aria-selected="false" data-b8tab="b8tab-vertical">Bản dọc 9:16 (30s)</button>
           <button class="b8-subtab-btn" role="tab" aria-selected="false" data-b8tab="b8tab-poster">Poster tĩnh 2K</button>
           <button class="b8-subtab-btn" role="tab" aria-selected="false" data-b8tab="b8tab-anim">Mở rộng Hoạt hình</button>
+          <button class="b8-subtab-btn" role="tab" aria-selected="false" data-b8tab="b8tab-360">Khảo sát 360°</button>
         </div>
 
         <div class="b8-subpanel active" id="b8tab-master" role="tabpanel">
@@ -1048,6 +1078,44 @@ Em tóm tắt 3 đầu việc đã thống nhất cho giai đoạn chạy thử 
           <div class="b8-media-caption">
             <span><strong>Bằng chứng mở rộng (Expand)</strong> cho mảng tuyển <em>Biên kịch phim hoạt hình</em> của V-Film</span>
             <span>Seedream 5.5 2K · 1 ảnh duy nhất (645 credit)</span>
+          </div>
+        </div>
+
+        <div class="b8-subpanel" id="b8tab-360" role="tabpanel">
+          <div class="pano-card in-b8">
+            <div class="pano-head">
+              <div>
+                <div class="pano-title">Khảo sát bối cảnh &amp; góc máy quay 360° (VinFast VF 7 Zenith Grey)</div>
+                <div class="pano-sub">Chuyển nhanh giữa trong khoang lái và quanh xe ở sân nhà, kéo xoay để kiểm tra ánh sáng và đổi góc ống kính.</div>
+              </div>
+              <div class="pano-group">
+                <button type="button" class="pano-btn active" data-b8-pano-scene="cabin">Trong khoang lái (4800K)</button>
+                <button type="button" class="pano-btn" data-b8-pano-scene="exterior">Quanh xe sân nhà (2900K)</button>
+              </div>
+            </div>
+            <div class="pano-stage" id="b8-pano-stage">
+              <canvas id="b8-pano-canvas" aria-label="Khảo sát 360 độ VinFast VF 7"></canvas>
+              <span class="pano-badge-hint">Kéo để xoay 360°</span>
+              <span class="pano-scene-badge" id="b8-pano-badge">Trong khoang lái · 4800K</span>
+              <div class="pano-loading" id="b8-pano-loading">Đang tải không gian 360°...</div>
+            </div>
+            <div class="pano-toolbar">
+              <div class="pano-group">
+                <span class="pano-sub">Góc ống kính:</span>
+                <button type="button" class="pano-btn" data-b8-pano-fov="78">24mm</button>
+                <button type="button" class="pano-btn active" data-b8-pano-fov="66">35mm</button>
+                <button type="button" class="pano-btn" data-b8-pano-fov="46">50mm</button>
+              </div>
+              <div class="pano-group">
+                <button type="button" class="pano-btn active" id="b8-pano-auto">Tự xoay: Bật</button>
+                <button type="button" class="pano-btn" id="b8-pano-reset">Đặt lại góc</button>
+                <button type="button" class="pano-btn" id="b8-pano-fs">Toàn màn hình</button>
+                <button type="button" class="pano-btn" id="b8-pano-flat">Xem ảnh trải phẳng</button>
+              </div>
+            </div>
+            <div class="pano-cap" id="b8-pano-cap">
+              <strong>Khoang lái VF 7 đêm mưa (4800K · <code>888 cr</code>):</strong> Đạo diễn kéo xoay kiểm trần kính toàn cảnh đọng hạt mưa, vô lăng, màn hình tối trơn không chữ và hàng ghế sau — xác nhận hướng ánh sáng trước khi ra phim trường.
+            </div>
           </div>
         </div>
       </div>
@@ -1471,6 +1539,12 @@ NO MUSIC LOCK: No BGM, no music of any kind (no score, instrumental, background 
               <td>Seedream 5.5 · 2K (1 ảnh gốc VF 7)</td>
               <td class="num">1 ảnh</td>
               <td class="num">+645</td>
+            </tr>
+            <tr>
+              <td><em>Tùy chọn mở rộng:</em> 2 ảnh khảo sát bối cảnh 360° (khoang lái + sân nhà)</td>
+              <td>Seedream 5.5 · 2K · 2:1 (có tự vá mép 360°)</td>
+              <td class="num">2 ảnh</td>
+              <td class="num">+2.414,1</td>
             </tr>
           </tbody>
         </table>

@@ -75,6 +75,9 @@
     });
     document.getElementById("panel-a6").hidden = tab !== "a6";
     document.getElementById("panel-b8").hidden = tab !== "b8";
+    if (window._panoResizeAll) {
+      requestAnimationFrame(() => window._panoResizeAll());
+    }
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -100,6 +103,8 @@
         panel.classList.toggle("active", active);
         if (!active) {
           panel.querySelectorAll("video").forEach((v) => v.pause());
+        } else if (target === "b8tab-360" && window._panoResizeAll) {
+          requestAnimationFrame(() => window._panoResizeAll());
         }
       });
     });
@@ -716,6 +721,360 @@
         document.body.removeChild(ta);
         done();
       }
+    });
+  });
+
+
+  // ---- Pure WebGL 360° Equirectangular Panorama Viewer (+ 2D fallback) ----
+  function createPano360Viewer(opts) {
+    const canvas = document.getElementById(opts.canvasId);
+    if (!canvas) return null;
+    const loadingEl = opts.loadingId ? document.getElementById(opts.loadingId) : null;
+    const autoBtn = opts.autoBtnId ? document.getElementById(opts.autoBtnId) : null;
+
+    let yaw = opts.initialYaw || 0;
+    let pitch = opts.initialPitch || 0;
+    let fov = opts.initialFov || 64;
+    let baseYaw = yaw;
+    let basePitch = pitch;
+    let baseFov = fov;
+    let autoRotate = opts.autoRotate !== false;
+    let currentUrl = opts.imageUrl;
+    let currentTitle = opts.imageTitle || "";
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let dirty = true;
+    let loadedImg = null;
+    let rafId = 0;
+    let lastTs = 0;
+
+    // Try WebGL first for true spherical projection (full yaw + pitch + lens FOV)
+    let gl = null;
+    let prog = null;
+    let tex = null;
+    let uRes = null, uYaw = null, uPitch = null, uFov = null, uTex = null;
+    let ctx2d = null;
+
+    function initGL() {
+      gl = canvas.getContext("webgl", { antialias: true, preserveDrawingBuffer: false }) ||
+           canvas.getContext("experimental-webgl");
+      if (!gl) return false;
+      const vsSrc = `
+        attribute vec2 aPos;
+        void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+      `;
+      const fsSrc = `
+        precision mediump float;
+        uniform vec2 uRes;
+        uniform float uYaw;
+        uniform float uPitch;
+        uniform float uFov;
+        uniform sampler2D uTex;
+        const float PI = 3.14159265359;
+        void main() {
+          vec2 ndc = (gl_FragCoord.xy / uRes) * 2.0 - 1.0;
+          float aspect = uRes.x / max(uRes.y, 1.0);
+          float th = tan(radians(uFov) * 0.5);
+          vec3 r = normalize(vec3(ndc.x * aspect * th, ndc.y * th, 1.0));
+          float cp = cos(uPitch), sp = sin(uPitch);
+          float ry = r.y * cp + r.z * sp;
+          float rz = -r.y * sp + r.z * cp;
+          float rx = r.x;
+          float cy = cos(uYaw), sy = sin(uYaw);
+          float wx = rx * cy + rz * sy;
+          float wz = -rx * sy + rz * cy;
+          float wy = clamp(ry, -1.0, 1.0);
+          float u = fract(atan(wx, wz) / (2.0 * PI) + 0.5);
+          float v = 0.5 - asin(wy) / PI;
+          gl_FragColor = texture2D(uTex, vec2(u, v));
+        }
+      `;
+      const compile = (type, src) => {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
+        return s;
+      };
+      const vs = compile(gl.VERTEX_SHADER, vsSrc);
+      const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) return false;
+      prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+      const aPos = gl.getAttribLocation(prog, "aPos");
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+      uRes = gl.getUniformLocation(prog, "uRes");
+      uYaw = gl.getUniformLocation(prog, "uYaw");
+      uPitch = gl.getUniformLocation(prog, "uPitch");
+      uFov = gl.getUniformLocation(prog, "uFov");
+      uTex = gl.getUniformLocation(prog, "uTex");
+      tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      return true;
+    }
+
+    const useGL = initGL();
+    if (!useGL) {
+      ctx2d = canvas.getContext("2d");
+    }
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.round(rect.width * dpr);
+      const h = Math.round(rect.height * dpr);
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+        dirty = true;
+      }
+      if (useGL) gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+
+    function uploadTexture(img) {
+      if (!useGL) return;
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    }
+
+    function setImage(url, title, y, p, f) {
+      currentUrl = url;
+      if (title) currentTitle = title;
+      if (typeof y === "number") { yaw = y; baseYaw = y; }
+      if (typeof p === "number") { pitch = p; basePitch = p; }
+      if (typeof f === "number") { fov = f; baseFov = f; }
+      if (loadingEl) loadingEl.hidden = false;
+      const im = new Image();
+      im.onload = () => {
+        if (currentUrl !== url) return;
+        loadedImg = im;
+        uploadTexture(im);
+        if (loadingEl) loadingEl.hidden = true;
+        resize();
+        dirty = true;
+      };
+      im.onerror = () => {
+        if (loadingEl) {
+          loadingEl.textContent = "Không tải được ảnh 360°.";
+          loadingEl.hidden = false;
+        }
+      };
+      im.src = url;
+    }
+
+    function renderFrame(ts) {
+      rafId = requestAnimationFrame(renderFrame);
+      const dt = lastTs ? Math.min((ts - lastTs) / 1000, 0.1) : 0;
+      lastTs = ts;
+      if (canvas.offsetParent === null) return;
+      resize();
+      if (autoRotate && !dragging && loadedImg) {
+        yaw += dt * 0.065;
+        dirty = true;
+      }
+      if (!dirty || !loadedImg || canvas.width < 2 || canvas.height < 2) return;
+      dirty = false;
+      if (useGL) {
+        gl.useProgram(prog);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.uniform1i(uTex, 0);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uYaw, yaw);
+        gl.uniform1f(uPitch, pitch);
+        gl.uniform1f(uFov, fov);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      } else if (ctx2d) {
+        const iw = loadedImg.width, ih = loadedImg.height;
+        const viewW = Math.min(iw, Math.round(iw * (fov / 180)));
+        const normU = (((yaw / (Math.PI * 2)) % 1) + 1) % 1;
+        let sx = Math.round(normU * iw - viewW / 2);
+        sx = ((sx % iw) + iw) % iw;
+        const sy = Math.max(0, Math.min(ih - ih * 0.75, ih * (0.125 - pitch * 0.1)));
+        const sh = ih * 0.75;
+        if (sx + viewW <= iw) {
+          ctx2d.drawImage(loadedImg, sx, sy, viewW, sh, 0, 0, canvas.width, canvas.height);
+        } else {
+          const w1 = iw - sx;
+          const dw1 = (w1 / viewW) * canvas.width;
+          ctx2d.drawImage(loadedImg, sx, sy, w1, sh, 0, 0, dw1, canvas.height);
+          ctx2d.drawImage(loadedImg, 0, sy, viewW - w1, sh, dw1, 0, canvas.width - dw1, canvas.height);
+        }
+      }
+    }
+
+    function syncAutoBtn() {
+      if (!autoBtn) return;
+      autoBtn.classList.toggle("active", autoRotate);
+      autoBtn.textContent = autoRotate ? "Tự xoay: Bật" : "Tự xoay: Tắt";
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      autoRotate = false;
+      syncAutoBtn();
+      lastX = e.clientX;
+      lastY = e.clientY;
+      try { canvas.setPointerCapture(e.pointerId); } catch (_err) {}
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      const sens = 0.0042 * (fov / 65);
+      yaw -= dx * sens;
+      pitch = Math.max(-1.28, Math.min(1.28, pitch + dy * sens));
+      dirty = true;
+    });
+    const endDrag = () => { dragging = false; };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      fov = Math.max(38, Math.min(92, fov + Math.sign(e.deltaY) * 4));
+      dirty = true;
+    }, { passive: false });
+
+    if (autoBtn) {
+      autoBtn.addEventListener("click", () => {
+        autoRotate = !autoRotate;
+        syncAutoBtn();
+        dirty = true;
+      });
+      syncAutoBtn();
+    }
+
+    setImage(opts.imageUrl, opts.imageTitle, baseYaw, basePitch, baseFov);
+    window.addEventListener("resize", () => { resize(); dirty = true; });
+    rafId = requestAnimationFrame(renderFrame);
+
+    return {
+      resize: () => { resize(); dirty = true; },
+      setImage,
+      setFov: (f) => { fov = Math.max(38, Math.min(92, f)); dirty = true; },
+      reset: () => { yaw = baseYaw; pitch = basePitch; fov = baseFov; dirty = true; },
+      getUrl: () => currentUrl,
+      getTitle: () => currentTitle,
+    };
+  }
+
+  const a6Pano = createPano360Viewer({
+    canvasId: "a6-pano-canvas",
+    loadingId: "a6-pano-loading",
+    autoBtnId: "a6-pano-auto",
+    imageUrl: "assets/a6/vh06_interior_360_web.jpg",
+    imageTitle: "Ảnh trải phẳng 360° phòng khách 62,5m² phân khu Cát Tường (VH06_360 · Seedream 5.5 · 2048×1024)",
+    initialYaw: 0.35,
+    initialPitch: -0.04,
+    initialFov: 68,
+    autoRotate: true,
+  });
+
+  const b8PanoScenes = {
+    cabin: {
+      url: "assets/b8/b8_360_cabin_web.jpg",
+      title: "Ảnh trải phẳng 360° khoang lái VinFast VF 7 đêm mưa 4800K (Seedream 5.5 · 2048×1024)",
+      badge: "Trong khoang lái · 4800K",
+      cap: "<strong>Khoang lái VF 7 đêm mưa (4800K · <code>888 cr</code>):</strong> Đạo diễn kéo xoay kiểm trần kính toàn cảnh đọng hạt mưa, vô lăng, màn hình tối trơn không chữ và hàng ghế sau — xác nhận hướng ánh sáng trước khi ra phim trường.",
+      yaw: 0.0,
+      pitch: 0.02,
+      fov: 66,
+    },
+    exterior: {
+      url: "assets/b8/b8_360_exterior_web.jpg",
+      title: "Ảnh trải phẳng 360° quanh xe VinFast VF 7 tại sân nhà ấm 2900K (Seedream 5.5 · 2048×1024)",
+      badge: "Quanh xe sân nhà · 2900K",
+      cap: "<strong>Quanh xe VF 7 tại sân nhà (2900K · <code>1.526,1 cr</code> gồm tự vá mép nối 360°):</strong> Khóa phom dáng xe, biển số tối trơn, mặt đá ướt phản chiếu đèn LED chữ V đỏ và cổng nhà ấm 2900K để chốt vị trí đặt máy quay. (Ghi chú nhỏ: chi tiết chữ V giữa đèn hậu còn nét mảnh nhẹ khi soi sát.)",
+      yaw: 1.15,
+      pitch: -0.04,
+      fov: 66,
+    },
+  };
+
+  const b8Pano = createPano360Viewer({
+    canvasId: "b8-pano-canvas",
+    loadingId: "b8-pano-loading",
+    autoBtnId: "b8-pano-auto",
+    imageUrl: b8PanoScenes.cabin.url,
+    imageTitle: b8PanoScenes.cabin.title,
+    initialYaw: b8PanoScenes.cabin.yaw,
+    initialPitch: b8PanoScenes.cabin.pitch,
+    initialFov: b8PanoScenes.cabin.fov,
+    autoRotate: true,
+  });
+
+  window._panoResizeAll = () => {
+    if (a6Pano) a6Pano.resize();
+    if (b8Pano) b8Pano.resize();
+  };
+
+  const wireReset = (id, viewer) => {
+    const btn = document.getElementById(id);
+    if (btn && viewer) btn.addEventListener("click", () => viewer.reset());
+  };
+  const wireFlat = (id, viewer) => {
+    const btn = document.getElementById(id);
+    if (btn && viewer) btn.addEventListener("click", () => openLb(viewer.getUrl(), viewer.getTitle()));
+  };
+  const wireFs = (btnId, stageId) => {
+    const btn = document.getElementById(btnId);
+    const stage = document.getElementById(stageId);
+    if (!btn || !stage) return;
+    btn.addEventListener("click", () => {
+      if (document.fullscreenElement === stage) {
+        document.exitFullscreen().catch(() => {});
+      } else if (stage.requestFullscreen) {
+        stage.requestFullscreen().catch(() => {});
+      }
+    });
+  };
+
+  wireReset("a6-pano-reset", a6Pano);
+  wireFlat("a6-pano-flat", a6Pano);
+  wireFs("a6-pano-fs", "a6-pano-stage");
+  wireReset("b8-pano-reset", b8Pano);
+  wireFlat("b8-pano-flat", b8Pano);
+  wireFs("b8-pano-fs", "b8-pano-stage");
+
+  // B8 scene switcher
+  document.querySelectorAll("[data-b8-pano-scene]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.b8PanoScene;
+      const sc = b8PanoScenes[key];
+      if (!sc || !b8Pano) return;
+      document.querySelectorAll("[data-b8-pano-scene]").forEach((b) => b.classList.toggle("active", b === btn));
+      b8Pano.setImage(sc.url, sc.title, sc.yaw, sc.pitch, sc.fov);
+      const badge = document.getElementById("b8-pano-badge");
+      const cap = document.getElementById("b8-pano-cap");
+      if (badge) badge.textContent = sc.badge;
+      if (cap) cap.innerHTML = sc.cap;
+      document.querySelectorAll("[data-b8-pano-fov]").forEach((b) => b.classList.toggle("active", Number(b.dataset.b8PanoFov) === 66));
+    });
+  });
+
+  // B8 lens selector (24mm / 35mm / 50mm)
+  document.querySelectorAll("[data-b8-pano-fov]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!b8Pano) return;
+      document.querySelectorAll("[data-b8-pano-fov]").forEach((b) => b.classList.toggle("active", b === btn));
+      b8Pano.setFov(Number(btn.dataset.b8PanoFov));
     });
   });
 
