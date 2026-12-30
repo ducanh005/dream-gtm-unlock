@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261230" />
+  <link rel="stylesheet" href="styles.css?v=20261230b" />
 </head>
 <body>
   <header class="portal-header">
@@ -48,7 +48,7 @@
         <h1>Mở khóa giá trị chưa khai thác của Vita Dream tại mạng lưới bán hàng &amp; đại lý F1 Vinhomes</h1>
         <p class="lead">
           Hồ sơ cầm đi họp sáng thứ Năm với khối Kinh doanh &amp; Đại lý Vinhomes: bám sát <strong>25 đại lý F1</strong> tại Global Gate,
-          <strong>13 bài chạy thật</strong> trên Vita Dream (gồm <strong>ảnh phòng khách xoay 360°</strong>), xưởng thẻ căn <strong>0 credit</strong> và lộ trình mở rộng <strong>46–86 đại lý F1</strong>.
+          <strong>14 bài chạy thật</strong> trên Vita Dream (gồm <strong>2 không gian xoay 360°</strong>: gợi ý nội thất AI &amp; tiện ích từ ảnh thật), xưởng thẻ căn <strong>0 credit</strong> và lộ trình mở rộng <strong>46–86 đại lý F1</strong>.
         </p>
 
         <div class="kpi-grid">
@@ -57,8 +57,8 @@
             <div class="kpi-label">Đại lý F1 Global Gate · mở rộng ra đại dự án mới</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-value">13 <span class="kpi-sub">/ 24.926,1 cr</span></div>
-            <div class="kpi-label">Bài chạy thật (gồm ảnh 360°) trên thương hiệu thử nghiệm</div>
+            <div class="kpi-value">14 <span class="kpi-sub">/ 25.803,3 cr</span></div>
+            <div class="kpi-label">Bài chạy thật (gồm 2 ảnh 360°) trên thương hiệu thử nghiệm</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-value">24,8 <span class="kpi-sub">cr</span></div>
@@ -378,7 +378,7 @@
           <span class="section-num">03</span>
           <div>
             <h2>Bằng chứng chạy thật trên Vita Dream (đối chiếu 3 cấp độ)</h2>
-            <p class="section-desc">Chạy trên thương hiệu thử nghiệm <strong>Vinhomes Global Gate Demo</strong> · tổng chi thực nghiệm <strong>24.926,1 credit</strong> (Đợt 1A: 4.238,5 · Đợt 1B: 8.978 · Đợt 1C: 9.708 · Đợt 1D ảnh 360°: 2.001,6). Bấm vào bất kỳ ảnh nào để phóng to.</p>
+            <p class="section-desc">Chạy trên thương hiệu thử nghiệm <strong>Vinhomes Global Gate Demo</strong> · tổng chi thực nghiệm <strong>25.803,3 credit</strong> (Đợt 1A: 4.238,5 · Đợt 1B: 8.978 · Đợt 1C: 9.708 · Đợt 1D ảnh 360°: 2.878,8). Bấm vào bất kỳ ảnh nào để phóng to.</p>
           </div>
         </div>
 
@@ -451,15 +451,18 @@
         <div class="pano-card">
           <div class="pano-head">
             <div>
-              <div class="pano-title">Trải nghiệm không gian phòng khách 62,5m² Cát Tường xoay 360° (gửi khách ở xa qua Zalo)</div>
-              <div class="pano-sub">Giữ chuột hoặc vuốt màn hình để xoay trái/phải, ngẩng lên trần hoặc cúi xuống sàn · cuộn để phóng to.</div>
+              <div class="pano-title">Không gian xoay 360° gửi khách ở xa qua Zalo: phân tách rõ AI gợi ý &amp; ảnh chụp thực tế</div>
+              <div class="pano-sub">Chuyển nhanh giữa 2 chế độ để giữ minh bạch pháp lý · giữ chuột hoặc vuốt để xoay mọi góc.</div>
             </div>
-            <span class="prio-tag mid">Mở rộng · <code>VH06_360</code></span>
+            <div class="pano-group">
+              <button type="button" class="pano-btn active" data-a6-pano-scene="interior_ai">Gợi ý nội thất 360° (căn bàn giao thô · AI)</button>
+              <button type="button" class="pano-btn" data-a6-pano-scene="real_site">Tiện ích thật 360° (từ ảnh chụp thực tế)</button>
+            </div>
           </div>
           <div class="pano-stage" id="a6-pano-stage">
-            <canvas id="a6-pano-canvas" aria-label="Xem xoay 360 độ phòng khách Cát Tường"></canvas>
+            <canvas id="a6-pano-canvas" aria-label="Xem xoay 360 độ Vinhomes Global Gate"></canvas>
             <span class="pano-badge-hint">Kéo để xoay 360°</span>
-            <span class="pano-scene-badge">Phòng khách Cát Tường · 62,5m²</span>
+            <span class="pano-scene-badge" id="a6-pano-badge">AI gợi ý nội thất · VH06_360</span>
             <div class="pano-loading" id="a6-pano-loading">Đang tải không gian 360°...</div>
           </div>
           <div class="pano-toolbar">
@@ -472,8 +475,8 @@
               <button type="button" class="pano-btn" id="a6-pano-flat">Xem ảnh trải phẳng</button>
             </div>
           </div>
-          <div class="pano-cap">
-            Tạo thật từ <code>VH02</code> &amp; mặt tiền Cát Tường bằng <strong><code>Seedream 5.5</code> (2K · 2:1 · 2048×1024)</strong>: ảnh gốc tốn <strong>765 credit</strong> (49 giây); tổng phiên <strong>2.001,6 credit</strong> gồm 2 lượt Dream tự kiểm và vá mép nối liền 360°. Không dính chữ rác, giữ đúng cửa xanh rêu và dãy phố Cát Tường bên ngoài.
+          <div class="pano-cap" id="a6-pano-cap">
+            <strong>Gợi ý hoàn thiện nội thất bằng AI (<code>VH06_360</code> · gốc 765 cr · tổng phiên 2.001,6 cr gồm 2 lượt tự vá mép nối 360°):</strong> Dùng cho căn bàn giao thô để khách hình dung phong cách Đông Dương (<em>lưu ý minh bạch: không phải tiêu chuẩn bàn giao của chủ đầu tư</em>). Mặt tiền nhìn qua cửa kính bám sát kiến trúc thật phân khu Cát Tường.
           </div>
         </div>
 
@@ -495,8 +498,8 @@
 
         <details class="deep-drawer">
           <summary>
-            Mở xem bảng nhật ký đo thật toàn bộ 13 bài chạy trên Dream (24.926,1 credit)
-            <span class="drawer-sub">Đợt 1A (4.238,5 cr) · Đợt 1B (8.978 cr) · Đợt 1C (9.708 cr) · Đợt 1D ảnh 360° (2.001,6 cr) — đầy đủ mã bài, công cụ AI, credit, thời gian và đầu ra.</span>
+            Mở xem bảng nhật ký đo thật toàn bộ 14 bài chạy trên Dream (25.803,3 credit)
+            <span class="drawer-sub">Đợt 1A (4.238,5 cr) · Đợt 1B (8.978 cr) · Đợt 1C (9.708 cr) · Đợt 1D hai ảnh 360° (2.878,8 cr) — đầy đủ mã bài, công cụ AI, credit, thời gian và đầu ra.</span>
           </summary>
           <div class="drawer-body">
             <div class="table-wrap">
@@ -518,7 +521,7 @@
         </details>
 
         <details class="prompt-drawer">
-          <summary>Mở xem nguyên văn toàn bộ "Prompt đã ghi" của 13 bài chạy trên Dream</summary>
+          <summary>Mở xem nguyên văn toàn bộ "Prompt đã ghi" của 14 bài chạy trên Dream</summary>
           <div id="prompts-list" class="prompts-list"></div>
         </details>
       </section>
@@ -1668,6 +1671,6 @@ NO MUSIC LOCK: No BGM, no music of any kind (no score, instrumental, background 
     <p id="lb-cap"></p>
   </div>
 
-  <script src="app.js?v=20261230"></script>
+  <script src="app.js?v=20261230b"></script>
 </body>
 </html>

@@ -162,7 +162,7 @@
   });
 
   // ---- Load 12 real runs into table + verbatim prompts ----
-  fetch("data/a6_data.json?v=20261230")
+  fetch("data/a6_data.json?v=20261230b")
     .then((r) => r.json())
     .then((data) => {
       const tbody = document.getElementById("runs-tbody");
@@ -975,16 +975,51 @@
     };
   }
 
+  const a6PanoScenes = {
+    interior_ai: {
+      url: "assets/a6/vh06_interior_360_web.jpg",
+      title: "Ảnh trải phẳng 360° gợi ý nội thất AI cho căn bàn giao thô Cát Tường (VH06_360 · 2048×1024)",
+      badge: "AI gợi ý nội thất · VH06_360",
+      cap: "<strong>Gợi ý hoàn thiện nội thất bằng AI (<code>VH06_360</code> · gốc 765 cr · tổng phiên 2.001,6 cr gồm 2 lượt tự vá mép nối 360°):</strong> Dùng cho căn bàn giao thô để khách hình dung phong cách Đông Dương (<em>lưu ý minh bạch: không phải tiêu chuẩn bàn giao của chủ đầu tư</em>). Mặt tiền nhìn qua cửa kính bám sát kiến trúc thật phân khu Cát Tường.",
+      yaw: 0.35,
+      pitch: -0.04,
+      fov: 68,
+    },
+    real_site: {
+      url: "assets/a6/vh07_real_site_360_web.jpg",
+      title: "Ảnh trải phẳng 360° tái dựng từ 2 ảnh chụp thực tế hồ 32 ha & Triển lãm Quốc gia (VH07_360_REAL · 2048×1024)",
+      badge: "Từ ảnh chụp thực tế · VH07_360_REAL",
+      cap: "<strong>Tiện ích thật 360° tái dựng từ 2 ảnh chụp thực tế (<code>VH07_360_REAL</code> · gốc 765 cr · tổng phiên 877,2 cr):</strong> Đứng trên bán đảo công viên ven hồ trung tâm 32 ha nhìn sang mái vòm trắng Trung tâm Hội chợ Triển lãm Quốc gia Thần Kim Quy — đã làm sạch xe tải công trường, giữ nguyên hình khối công trình thật để khách ở xa xoay xem quy mô.",
+      yaw: 0.25,
+      pitch: -0.05,
+      fov: 72,
+    },
+  };
+
   const a6Pano = createPano360Viewer({
     canvasId: "a6-pano-canvas",
     loadingId: "a6-pano-loading",
     autoBtnId: "a6-pano-auto",
-    imageUrl: "assets/a6/vh06_interior_360_web.jpg",
-    imageTitle: "Ảnh trải phẳng 360° phòng khách 62,5m² phân khu Cát Tường (VH06_360 · Seedream 5.5 · 2048×1024)",
-    initialYaw: 0.35,
-    initialPitch: -0.04,
-    initialFov: 68,
+    imageUrl: a6PanoScenes.interior_ai.url,
+    imageTitle: a6PanoScenes.interior_ai.title,
+    initialYaw: a6PanoScenes.interior_ai.yaw,
+    initialPitch: a6PanoScenes.interior_ai.pitch,
+    initialFov: a6PanoScenes.interior_ai.fov,
     autoRotate: true,
+  });
+
+  document.querySelectorAll("[data-a6-pano-scene]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.a6PanoScene;
+      const sc = a6PanoScenes[key];
+      if (!sc || !a6Pano) return;
+      document.querySelectorAll("[data-a6-pano-scene]").forEach((b) => b.classList.toggle("active", b === btn));
+      a6Pano.setImage(sc.url, sc.title, sc.yaw, sc.pitch, sc.fov);
+      const badge = document.getElementById("a6-pano-badge");
+      const cap = document.getElementById("a6-pano-cap");
+      if (badge) badge.textContent = sc.badge;
+      if (cap) cap.innerHTML = sc.cap;
+    });
   });
 
   const b8PanoScenes = {
