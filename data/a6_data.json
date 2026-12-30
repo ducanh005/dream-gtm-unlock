@@ -169,7 +169,7 @@
     {
       "id": "VH04_REF_A",
       "batch": "Đợt 1B · Chế độ Tự động (Wan 3.0)",
-      "purpose": "Video dọc 9:16 flycam toàn cảnh hồ 32 ha, The Grand Expo & cầu Tứ Liên",
+      "purpose": "Video dọc 9:16 quay từ trên cao toàn cảnh hồ 32 ha, The Grand Expo & cầu Tứ Liên",
       "model": "Wan 3.0",
       "credits": 3597,
       "elapsed_s": 269.0,
@@ -181,8 +181,8 @@
     {
       "id": "VH04_REF_B",
       "batch": "Đợt 1B · Chế độ Tự động (Wan 3.0)",
-      "purpose": "Video dọc 9:16 gimbal trượt dọc mặt tiền thật phân khu Cát Tường",
-      "model": "Wan 3.0 (cắt dọc & phóng 9:16 trong sandbox 0 credit thêm)",
+      "purpose": "Video dọc 9:16 quay trượt ngang dọc mặt tiền thật phân khu Cát Tường",
+      "model": "Wan 3.0 (tự cắt dọc 9:16 trong hệ thống, 0 credit thêm)",
       "credits": 3643,
       "elapsed_s": 215.0,
       "resolution": "720x1280",
@@ -217,7 +217,7 @@
     {
       "id": "VH05_VID_B",
       "batch": "Đợt 1C · Quy trình chuẩn 35mm",
-      "purpose": "Video dọc 9:16 (7s) gimbal 35mm dọc dãy nhà phố Cát Tường",
+      "purpose": "Video dọc 9:16 (7s) quay trượt ngang chất phim 35mm dọc dãy nhà phố Cát Tường",
       "model": "Seedance 2.6 Flash",
       "credits": 3669,
       "elapsed_s": 118.5,

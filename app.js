@@ -530,7 +530,7 @@
     }
 
     const elapsed = (performance.now() - t0).toFixed(1).replace(".", ",");
-    msEl.textContent = `Vẽ xong trong ${elapsed} ms`;
+    msEl.textContent = `Tạo xong trong ${elapsed} ms`;
   }
 
   document.querySelectorAll("#agency-selector .seg-btn").forEach((btn) => {
@@ -658,12 +658,12 @@
           : `<div class="calc-dual-vnd">Nhập đơn giá VNĐ/1.000 credit phía trên để quy đổi doanh thu dự kiến/tháng và năm.</div>`;
       dualDream.innerHTML =
         `<div class="calc-dual-metric"><strong>${formatVN(smartTotal)} cr/tháng</strong> · ${formatVN(annualCredit)} cr/năm</div>` +
-        `<div class="calc-dual-detail">Trụ sở trả bộ gốc 35mm: <strong>${formatVN(hqMonthly)} cr</strong> · Đại lý F1 mở rộng nội thất 1-1: <strong>${formatVN(f1ExpansionMonthly)} cr</strong> (nguồn lặp lại ổn định).</div>` +
+        `<div class="calc-dual-detail">Trụ sở trả bộ nền quay thật: <strong>${formatVN(hqMonthly)} cr</strong> · Đại lý F1 mở rộng nội thất 1-1: <strong>${formatVN(f1ExpansionMonthly)} cr</strong> (nguồn lặp lại ổn định).</div>` +
         vndDreamLine;
     }
 
     document.getElementById("calc-breakdown").textContent =
-      `Gồm ${formatVN(totalCards)} thẻ căn thay số (0 cr) + ${formatVN(totalInterior)} ảnh gợi ý nội thất 1-1 (${formatVN(f1ExpansionMonthly)} cr) + ${batches} bộ gốc 35mm của trụ sở (${formatVN(hqMonthly)} cr).`;
+      `Gồm ${formatVN(totalCards)} thẻ căn thay số (0 cr) + ${formatVN(totalInterior)} ảnh gợi ý nội thất 1-1 (${formatVN(f1ExpansionMonthly)} cr) + ${batches} bộ ảnh/video quay thật của trụ sở (${formatVN(hqMonthly)} cr).`;
   }
 
   document.querySelectorAll("#calc-presets .seg-btn").forEach((btn) => {
