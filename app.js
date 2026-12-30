@@ -162,7 +162,7 @@
   });
 
   // ---- Load 12 real runs into table + verbatim prompts ----
-  fetch("data/a6_data.json")
+  fetch("data/a6_data.json?v=20261230")
     .then((r) => r.json())
     .then((data) => {
       const tbody = document.getElementById("runs-tbody");
