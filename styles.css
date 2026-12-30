@@ -1586,7 +1586,13 @@ td.num, th.num {
 }
 
 /* ---- Interactive 360° Panorama Viewer ---- */
+.anchor-inner a.anchor-360 {
+  color: var(--navy);
+  font-weight: 700;
+}
+
 .pano-card {
+  scroll-margin-top: 64px;
   margin: 18px 0 20px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);

@@ -162,7 +162,7 @@
   });
 
   // ---- Load 12 real runs into table + verbatim prompts ----
-  fetch("data/a6_data.json?v=20261230b")
+  fetch("data/a6_data.json?v=20261230c")
     .then((r) => r.json())
     .then((data) => {
       const tbody = document.getElementById("runs-tbody");
@@ -1116,9 +1116,30 @@
   renderStudio();
   updateCalc();
 
-  // Support direct deep link ?tab=b8 or #b8
+  function openB8360() {
+    switchTab("b8");
+    const targetBtn = document.querySelector('[data-b8tab="b8tab-360"]');
+    if (targetBtn) targetBtn.click();
+    requestAnimationFrame(() => {
+      if (window._panoResizeAll) window._panoResizeAll();
+      const box = document.querySelector(".b8-showcase");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  const b8Nav360 = document.getElementById("b8-nav-360");
+  if (b8Nav360) {
+    b8Nav360.addEventListener("click", (e) => {
+      e.preventDefault();
+      openB8360();
+    });
+  }
+
+  // Support direct deep link ?tab=b8, #b8, #b8-360 or #khong-gian-360
   const params = new URLSearchParams(window.location.search);
-  if (params.get("tab") === "b8" || window.location.hash.startsWith("#b8")) {
+  if (window.location.hash === "#b8-360") {
+    openB8360();
+  } else if (params.get("tab") === "b8" || window.location.hash.startsWith("#b8")) {
     switchTab("b8");
   }
 })();
